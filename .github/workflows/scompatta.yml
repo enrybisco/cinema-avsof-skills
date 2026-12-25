@@ -1,0 +1,18 @@
+name: Scompatta il pacchetto
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  scompatta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "41264bb0f017f78569696121c4741b44ed64f0702bde7ffda99bb8d5b2759f59  pacchetto.zip" | sha256sum -c
+          unzip -qo pacchetto.zip
+          rm pacchetto.zip
+          git config user.name avsof
+          git config user.email enrybisco@users.noreply.github.com
+          git add -A
+          git commit -m "Publish Cinema AVSOF skills, local MCP tools and API contract"
+          git push
