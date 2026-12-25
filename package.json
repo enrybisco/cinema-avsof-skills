@@ -1,0 +1,19 @@
+{
+  "name": "cinema-avsof-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skill e strumenti MCP locali per preparare video brevi, con il contratto API di Cinema AVSOF.",
+  "scripts": {
+    "build": "node src/costruisci.mjs",
+    "test": "node --test src/prove.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.1",
+    "yaml": "2.9.0",
+    "zod": "4.6.7"
+  }
+}

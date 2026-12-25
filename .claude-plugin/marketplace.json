@@ -1,0 +1,91 @@
+{
+  "name": "cinema-avsof",
+  "owner": {
+    "name": "AVSOF Bisco Enrico"
+  },
+  "metadata": {
+    "description": "Prepara un video breve: idea, scaletta, scene, testi, sottotitoli e richieste API. Plan short videos, storyboards and subtitles."
+  },
+  "plugins": [
+    {
+      "name": "cinema-avsof",
+      "description": "Prepara un video breve: idea, scaletta, scene, testi, sottotitoli e richieste API. Plan short videos, storyboards and subtitles.",
+      "source": "./",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-api",
+      "description": "Prepara e controlla le richieste per le API e il collegamento MCP di Cinema AVSOF: progetti, crediti, preventivo, creazione della scena e stato. Cinema AVSOF video API and remote MCP integration.",
+      "source": "./skills/cinema-api",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-controllo",
+      "description": "Controlla un video o una scaletta prima della pubblicazione: chiarezza, tempi, continuità, diritti, consenso e contenuti creati con l'IA. Pre-publication video review and rights checklist.",
+      "source": "./skills/cinema-controllo",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-formati",
+      "description": "Adatta un video a Reel, TikTok, Shorts, sito o presentazione: formato, inquadratura, zona leggibile e versioni da preparare. Adapt video aspect ratio and framing for social platforms.",
+      "source": "./skills/cinema-formati",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-idea",
+      "description": "Trasforma una richiesta vaga in un'idea chiara per un video breve: pubblico, obiettivo, messaggio e azione finale. Usa per reel, spot, video di prodotto o social. Short video concept and creative brief.",
+      "source": "./skills/cinema-idea",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-scaletta",
+      "description": "Divide un video in scene con durata, azione, inquadratura, testo e voce, e controlla che tutto stia nei tempi. Usa per scaletta, storyboard o lista delle riprese. Video storyboard and shot list with timing.",
+      "source": "./skills/cinema-scaletta",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-scena",
+      "description": "Scrive la descrizione completa di una singola scena video: soggetto, azione, luogo, inquadratura, movimento, luce e suono. Usa prima di girarla o di crearla con l'IA. Single shot description for filming or AI video.",
+      "source": "./skills/cinema-scena",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    },
+    {
+      "name": "cinema-testi",
+      "description": "Scrive testi sullo schermo, voce e sottotitoli per un video breve e crea il file SRT. Usa per frasi d'apertura, didascalie, invito finale o sottotitoli. On-screen copy, voice-over and SRT subtitles.",
+      "source": "./skills/cinema-testi",
+      "version": "1.0.0",
+      "author": {
+        "name": "AVSOF Bisco Enrico",
+        "url": "https://avsof.com/"
+      }
+    }
+  ]
+}

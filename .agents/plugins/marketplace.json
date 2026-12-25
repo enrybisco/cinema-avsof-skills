@@ -1,0 +1,20 @@
+{
+  "name": "cinema-avsof",
+  "interface": {
+    "displayName": "Cinema · AVSOF Bisco Enrico"
+  },
+  "plugins": [
+    {
+      "name": "cinema-avsof",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cinema-avsof"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

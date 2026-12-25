@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cinema-avsof-locale": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/server/cinema.mjs"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

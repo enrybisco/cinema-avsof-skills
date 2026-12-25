@@ -1,0 +1,9 @@
+{
+  "durataSecondi": 15,
+  "scene": [
+    { "titolo": "Le mani prendono l'argilla", "secondi": 3, "testo": "Oggi nasce una tazza." },
+    { "titolo": "Il tornio gira", "secondi": 5, "voce": "Ogni pezzo parte da qui, dalle mani di chi lo fa." },
+    { "titolo": "La tazza esce dal forno", "secondi": 4, "testo": "Due cotture. Mille gradi." },
+    { "titolo": "Il primo caffè", "secondi": 3, "testo": "Vieni a trovarci." }
+  ]
+}

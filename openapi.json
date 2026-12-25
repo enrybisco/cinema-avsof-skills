@@ -1,0 +1,1231 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cinema AVSOF API",
+    "version": "1.0.0",
+    "description": "Preventivi, creazione e stato delle scene video del tuo studio Cinema."
+  },
+  "servers": [
+    {
+      "url": "https://cinema.avsof.com"
+    }
+  ],
+  "security": [
+    {
+      "programKey": []
+    }
+  ],
+  "paths": {
+    "/api/v1/projects": {
+      "get": {
+        "operationId": "listProjects",
+        "summary": "Elenco dei progetti",
+        "description": "Mostra i progetti salvati nel tuo studio, dal più recente.",
+        "responses": {
+          "200": {
+            "description": "Richiesta riuscita.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "buildSha256": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "createdAt",
+                          "buildSha256"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "limit": {
+                      "type": "number",
+                      "const": 25,
+                      "description": "Numero massimo di progetti restituiti, dal più recente."
+                    }
+                  },
+                  "required": [
+                    "projects",
+                    "limit"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servizio non disponibile in questo momento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/billing/credits": {
+      "get": {
+        "operationId": "getCredits",
+        "summary": "Crediti disponibili",
+        "description": "Mostra i crediti totali, quelli impegnati e quelli ancora utilizzabili.",
+        "responses": {
+          "200": {
+            "description": "Richiesta riuscita.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "environment": {
+                      "type": "string",
+                      "description": "Ambiente dei crediti. sandbox indica crediti di prova."
+                    },
+                    "totalCredits": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "reservedCredits": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Crediti impegnati dalle scene in lavorazione."
+                    },
+                    "availableCredits": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Crediti ancora utilizzabili."
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "totalCredits",
+                    "reservedCredits",
+                    "availableCredits"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servizio non disponibile in questo momento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/generations/quote": {
+      "post": {
+        "operationId": "quoteScene",
+        "summary": "Preventivo di una scena",
+        "description": "Calcola quanti crediti servono per una scena. Non crea il video e non usa crediti.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "Identificativo del progetto."
+                  },
+                  "publicEngineId": {
+                    "type": "string",
+                    "enum": [
+                      "AUTO",
+                      "cinema-swift",
+                      "studio-light",
+                      "story-mini",
+                      "story-pro",
+                      "motion-fast",
+                      "cinema-flow",
+                      "story-cinema",
+                      "story-max"
+                    ],
+                    "description": "Motore video. AUTO sceglie quello adatto alla richiesta."
+                  },
+                  "brief": {
+                    "type": "object",
+                    "properties": {
+                      "idea": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 1200,
+                        "description": "Che cosa succede nel video."
+                      },
+                      "product": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 160,
+                        "description": "Prodotto o servizio da mostrare."
+                      },
+                      "audience": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 500,
+                        "description": "A chi si rivolge il video."
+                      },
+                      "objective": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 600,
+                        "description": "Che cosa deve ottenere il video."
+                      },
+                      "dialogue": {
+                        "description": "Battute da pronunciare.",
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 1200
+                      },
+                      "durationSeconds": {
+                        "type": "integer",
+                        "minimum": 3,
+                        "maximum": 120,
+                        "description": "Durata totale in secondi. Divisa per le scene deve dare secondi interi."
+                      },
+                      "sceneCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12,
+                        "description": "Numero di scene."
+                      },
+                      "dynamicity": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "Ritmo: 0 è calmo, 100 è molto movimentato."
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "enum": [
+                          "9:16",
+                          "16:9",
+                          "1:1"
+                        ],
+                        "description": "Formato: verticale, orizzontale o quadrato."
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "it-IT",
+                          "en-US"
+                        ],
+                        "description": "Lingua del video."
+                      },
+                      "cta": {
+                        "type": "string",
+                        "maxLength": 240,
+                        "description": "Invito finale. Può essere vuoto."
+                      },
+                      "filmType": {
+                        "type": "string",
+                        "enum": [
+                          "AUTO",
+                          "ACTION_MARKETING",
+                          "PSYCHOLOGICAL_TENSION_TO_RELIEF",
+                          "COMEDIC_REVERSAL",
+                          "PRODUCT_REVEAL",
+                          "DIRECT_PITCH",
+                          "CINEMATIC_DEMO"
+                        ],
+                        "description": "Tipo di racconto. AUTO sceglie in base all'idea."
+                      }
+                    },
+                    "required": [
+                      "idea",
+                      "product",
+                      "audience",
+                      "objective",
+                      "durationSeconds",
+                      "sceneCount",
+                      "dynamicity",
+                      "aspectRatio",
+                      "language",
+                      "cta",
+                      "filmType"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Descrizione del video."
+                  },
+                  "sceneIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 11,
+                    "description": "Scena da creare. La prima è 0."
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "480P",
+                      "720P",
+                      "1080P"
+                    ],
+                    "description": "Risoluzione del video."
+                  },
+                  "audioMode": {
+                    "type": "string",
+                    "enum": [
+                      "SILENT",
+                      "AUDIO"
+                    ],
+                    "description": "SILENT senza audio, AUDIO con audio."
+                  },
+                  "approximateAspectRatioApproved": {
+                    "description": "Indica true solo se accetti un formato vicino a quello richiesto.",
+                    "type": "boolean"
+                  },
+                  "rights": {
+                    "type": "object",
+                    "properties": {
+                      "originalOrLicensed": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "likenessConsent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "musicAndDialogueCleared": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "originalOrLicensed",
+                      "likenessConsent",
+                      "musicAndDialogueCleared"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Conferme sui diritti. Devono essere vere e date da chi usa il video."
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "publicEngineId",
+                  "brief",
+                  "sceneIndex",
+                  "resolution",
+                  "audioMode",
+                  "rights"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Richiesta riuscita.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "publicEngineId": {
+                      "type": "string"
+                    },
+                    "customerCredits": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Crediti che la scena userà."
+                    },
+                    "quoteDigest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$",
+                      "description": "Codice quoteDigest del preventivo approvato."
+                    },
+                    "validUntil": {
+                      "description": "Fine validità del preventivo, se prevista.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "billingPolicy": {
+                      "type": "string"
+                    },
+                    "estimateOnly": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "Il preventivo non crea nulla e non usa crediti."
+                    },
+                    "providerCostFinal": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "publicEngineId",
+                    "customerCredits",
+                    "quoteDigest",
+                    "validUntil",
+                    "billingPolicy",
+                    "estimateOnly",
+                    "providerCostFinal"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Preventivo, crediti o codice contro i doppioni da verificare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Richiesta troppo grande.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Combinazione di opzioni non supportata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite giornaliero raggiunto.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servizio non disponibile in questo momento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/generations": {
+      "post": {
+        "operationId": "createScene",
+        "summary": "Creazione di una scena",
+        "description": "Crea una scena video e usa i crediti del preventivo approvato.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_-]{16,160}$",
+              "description": "Codice scelto da te, unico per ogni scena. Se ripeti la richiesta con lo stesso codice non crei un doppione."
+            }
+          },
+          {
+            "name": "X-Cinema-Quote-Digest",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "Codice quoteDigest del preventivo approvato."
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "Identificativo del progetto."
+                  },
+                  "publicEngineId": {
+                    "type": "string",
+                    "enum": [
+                      "AUTO",
+                      "cinema-swift",
+                      "studio-light",
+                      "story-mini",
+                      "story-pro",
+                      "motion-fast",
+                      "cinema-flow",
+                      "story-cinema",
+                      "story-max"
+                    ],
+                    "description": "Motore video. AUTO sceglie quello adatto alla richiesta."
+                  },
+                  "brief": {
+                    "type": "object",
+                    "properties": {
+                      "idea": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 1200,
+                        "description": "Che cosa succede nel video."
+                      },
+                      "product": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 160,
+                        "description": "Prodotto o servizio da mostrare."
+                      },
+                      "audience": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 500,
+                        "description": "A chi si rivolge il video."
+                      },
+                      "objective": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 600,
+                        "description": "Che cosa deve ottenere il video."
+                      },
+                      "dialogue": {
+                        "description": "Battute da pronunciare.",
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 1200
+                      },
+                      "durationSeconds": {
+                        "type": "integer",
+                        "minimum": 3,
+                        "maximum": 120,
+                        "description": "Durata totale in secondi. Divisa per le scene deve dare secondi interi."
+                      },
+                      "sceneCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12,
+                        "description": "Numero di scene."
+                      },
+                      "dynamicity": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "Ritmo: 0 è calmo, 100 è molto movimentato."
+                      },
+                      "aspectRatio": {
+                        "type": "string",
+                        "enum": [
+                          "9:16",
+                          "16:9",
+                          "1:1"
+                        ],
+                        "description": "Formato: verticale, orizzontale o quadrato."
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "it-IT",
+                          "en-US"
+                        ],
+                        "description": "Lingua del video."
+                      },
+                      "cta": {
+                        "type": "string",
+                        "maxLength": 240,
+                        "description": "Invito finale. Può essere vuoto."
+                      },
+                      "filmType": {
+                        "type": "string",
+                        "enum": [
+                          "AUTO",
+                          "ACTION_MARKETING",
+                          "PSYCHOLOGICAL_TENSION_TO_RELIEF",
+                          "COMEDIC_REVERSAL",
+                          "PRODUCT_REVEAL",
+                          "DIRECT_PITCH",
+                          "CINEMATIC_DEMO"
+                        ],
+                        "description": "Tipo di racconto. AUTO sceglie in base all'idea."
+                      }
+                    },
+                    "required": [
+                      "idea",
+                      "product",
+                      "audience",
+                      "objective",
+                      "durationSeconds",
+                      "sceneCount",
+                      "dynamicity",
+                      "aspectRatio",
+                      "language",
+                      "cta",
+                      "filmType"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Descrizione del video."
+                  },
+                  "sceneIndex": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 11,
+                    "description": "Scena da creare. La prima è 0."
+                  },
+                  "resolution": {
+                    "type": "string",
+                    "enum": [
+                      "480P",
+                      "720P",
+                      "1080P"
+                    ],
+                    "description": "Risoluzione del video."
+                  },
+                  "audioMode": {
+                    "type": "string",
+                    "enum": [
+                      "SILENT",
+                      "AUDIO"
+                    ],
+                    "description": "SILENT senza audio, AUDIO con audio."
+                  },
+                  "approximateAspectRatioApproved": {
+                    "description": "Indica true solo se accetti un formato vicino a quello richiesto.",
+                    "type": "boolean"
+                  },
+                  "rights": {
+                    "type": "object",
+                    "properties": {
+                      "originalOrLicensed": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "likenessConsent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "musicAndDialogueCleared": {
+                        "type": "boolean",
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "originalOrLicensed",
+                      "likenessConsent",
+                      "musicAndDialogueCleared"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Conferme sui diritti. Devono essere vere e date da chi usa il video."
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "publicEngineId",
+                  "brief",
+                  "sceneIndex",
+                  "resolution",
+                  "audioMode",
+                  "rights"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scena già creata con lo stesso codice.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "generation": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "DRAFT",
+                            "QUEUED",
+                            "GENERATING",
+                            "READY",
+                            "FAILED",
+                            "CANCELLED",
+                            "EXPIRED"
+                          ],
+                          "description": "READY indica che il video è pronto."
+                        },
+                        "publicEngineId": {
+                          "type": "string"
+                        },
+                        "assetId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Identificativo del video, presente quando è pronto."
+                        },
+                        "expiresAt": {
+                          "description": "Data oltre la quale il video viene eliminato.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "cost": {
+                          "type": "object",
+                          "properties": {
+                            "customerCredits": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "customerCredits"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        "lastErrorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "projectId",
+                        "state",
+                        "publicEngineId",
+                        "assetId",
+                        "expiresAt",
+                        "cost",
+                        "lastErrorCode",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "replay": {
+                      "type": "boolean",
+                      "description": "true se la scena esisteva già con lo stesso codice."
+                    }
+                  },
+                  "required": [
+                    "generation",
+                    "replay"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Scena creata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "generation": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "DRAFT",
+                            "QUEUED",
+                            "GENERATING",
+                            "READY",
+                            "FAILED",
+                            "CANCELLED",
+                            "EXPIRED"
+                          ],
+                          "description": "READY indica che il video è pronto."
+                        },
+                        "publicEngineId": {
+                          "type": "string"
+                        },
+                        "assetId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Identificativo del video, presente quando è pronto."
+                        },
+                        "expiresAt": {
+                          "description": "Data oltre la quale il video viene eliminato.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "cost": {
+                          "type": "object",
+                          "properties": {
+                            "customerCredits": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "customerCredits"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        "lastErrorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "projectId",
+                        "state",
+                        "publicEngineId",
+                        "assetId",
+                        "expiresAt",
+                        "cost",
+                        "lastErrorCode",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "replay": {
+                      "type": "boolean",
+                      "description": "true se la scena esisteva già con lo stesso codice."
+                    }
+                  },
+                  "required": [
+                    "generation",
+                    "replay"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Preventivo, crediti o codice contro i doppioni da verificare.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Richiesta troppo grande.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Combinazione di opzioni non supportata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite giornaliero raggiunto.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servizio non disponibile in questo momento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/generations/{generationId}": {
+      "get": {
+        "operationId": "getScene",
+        "summary": "Stato di una scena",
+        "description": "Mostra a che punto è la scena e se il video è pronto.",
+        "parameters": [
+          {
+            "name": "generationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Identificativo della scena ricevuto alla creazione."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Richiesta riuscita.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "generation": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "projectId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "DRAFT",
+                            "QUEUED",
+                            "GENERATING",
+                            "READY",
+                            "FAILED",
+                            "CANCELLED",
+                            "EXPIRED"
+                          ],
+                          "description": "READY indica che il video è pronto."
+                        },
+                        "publicEngineId": {
+                          "type": "string"
+                        },
+                        "assetId": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Identificativo del video, presente quando è pronto."
+                        },
+                        "expiresAt": {
+                          "description": "Data oltre la quale il video viene eliminato.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "cost": {
+                          "type": "object",
+                          "properties": {
+                            "customerCredits": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "customerCredits"
+                          ],
+                          "additionalProperties": {}
+                        },
+                        "lastErrorCode": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "projectId",
+                        "state",
+                        "publicEngineId",
+                        "assetId",
+                        "expiresAt",
+                        "cost",
+                        "lastErrorCode",
+                        "createdAt",
+                        "updatedAt"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "generation"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dati non validi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Elemento non trovato.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Servizio non disponibile in questo momento.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "programKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Chiave personale rilasciata da AVSOF. Non inserirla in pagine o app pubbliche."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Codice dell'errore."
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  }
+}
