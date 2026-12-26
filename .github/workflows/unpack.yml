@@ -1,0 +1,19 @@
+name: Unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "29a3bd19911b6e7121169c189604a114b5924bf4900200743b2db7dd98efcdd9  pacchetto.tar.gz" | sha256sum -c
+          mv pacchetto.tar.gz /tmp/
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          tar -xzf /tmp/pacchetto.tar.gz
+          git config user.name avsof
+          git config user.email enrybisco@users.noreply.github.com
+          git add -A
+          git commit -m "Translate the whole package to English, keeping Italian below" -m "Skills, tools, fields, examples and files now have English names (2.0.0)." -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+          git push
