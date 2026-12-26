@@ -1,14 +1,12 @@
-# Cinema per Claude e Codex
+# Cinema for Claude and Codex
 
-**AVSOF · Bisco Enrico** · 7 skill, 3 strumenti MCP locali e il contratto delle API · versione 1.0.0
+**AVSOF · Bisco Enrico** · 7 skills, 3 local MCP tools and the API contract · version 2.0.0 · [Italiano](#italiano)
 
-**Hai 15 secondi: le scene ci stanno, i testi si leggono, la voce arriva in fondo?** Questo pacchetto ti accompagna dall'idea alla scaletta, controlla i tempi e prepara i sottotitoli. Funziona sul tuo computer, senza account Cinema.
+**You have 15 seconds: do the scenes fit, can people read the text, does the voice-over make it to the end?** This package takes you from idea to storyboard, checks the timing and prepares the subtitles. It runs on your computer, with no Cinema account.
 
-*Plan short videos with Claude Code or Codex: concept, storyboard, shot list, timing checks, SRT subtitles and a pre-publication review.*
+## Try it
 
-## Prova subito
-
-In Claude Code, il pacchetto completo:
+In Claude Code, the full package:
 
 ```text
 /plugin marketplace add enrybisco/cinema-avsof-skills
@@ -22,51 +20,53 @@ codex plugin marketplace add enrybisco/cinema-avsof-skills
 codex plugin add cinema-avsof@cinema-avsof
 ```
 
-Una sola skill, con Node.js:
+A single skill, with Node.js:
 
 ```sh
-npx skills add enrybisco/cinema-avsof-skills --skill cinema-scaletta -a claude-code
+npx skills add enrybisco/cinema-avsof-skills --skill cinema-storyboard -a claude-code
 ```
 
-Per Codex sostituisci `claude-code` con `codex`. Scegli un solo metodo. La singola skill contiene le istruzioni, il pacchetto completo aggiunge gli strumenti. Per gli strumenti serve Node.js 22 o successivo.
+For Codex, replace `claude-code` with `codex`. Pick one method only. A single skill contains the instructions; the full package adds the tools. The tools need Node.js 22 or later.
 
-Poi chiedi, ad esempio: «Prepara la scaletta di un Reel di 15 secondi per un laboratorio di ceramica e controlla i tempi».
+Then ask, for example: "Build the storyboard for a 15-second Reel for a pottery workshop and check the timing."
 
-## Scegli il lavoro
+## Choose the job
 
-| Che cosa vuoi fare | Skill | English |
+| What you want to do | Skill |
+|---|---|
+| [Define the concept](skills/cinema-concept/SKILL.md) | `cinema-concept` |
+| [Split the video into scenes](skills/cinema-storyboard/SKILL.md) | `cinema-storyboard` |
+| [Describe a shot](skills/cinema-shot/SKILL.md) | `cinema-shot` |
+| [Adapt the format](skills/cinema-formats/SKILL.md) | `cinema-formats` |
+| [Write on-screen text and subtitles](skills/cinema-captions/SKILL.md) | `cinema-captions` |
+| [Review before publishing](skills/cinema-review/SKILL.md) | `cinema-review` |
+| [Prepare API requests](skills/cinema-api/SKILL.md) | `cinema-api` |
+
+Each skill has English instructions first and Italian below.
+
+## Local MCP tools
+
+| Tool | What it does | Example |
 |---|---|---|
-| [Definire l'idea](skills/cinema-idea/SKILL.md) | `cinema-idea` | Video concept and brief |
-| [Dividere il video in scene](skills/cinema-scaletta/SKILL.md) | `cinema-scaletta` | Storyboard and shot list |
-| [Descrivere una scena](skills/cinema-scena/SKILL.md) | `cinema-scena` | Single shot description |
-| [Adattare il formato](skills/cinema-formati/SKILL.md) | `cinema-formati` | Aspect ratios for social |
-| [Scrivere testi e sottotitoli](skills/cinema-testi/SKILL.md) | `cinema-testi` | On-screen copy and SRT |
-| [Controllare prima di pubblicare](skills/cinema-controllo/SKILL.md) | `cinema-controllo` | Video review checklist |
-| [Preparare le richieste API](skills/cinema-api/SKILL.md) | `cinema-api` | Cinema AVSOF API and MCP |
+| `cinema_storyboard` | Works out when each scene starts and ends. Checks length, text and voice-over | [storyboard.json](examples/storyboard.json) |
+| `cinema_subtitles` | Creates an SRT file and flags cues that are hard to read | [subtitles.json](examples/subtitles.json) |
+| `cinema_request` | Compares a request with the API contract | [scene.json](examples/scene.json) |
 
-## Strumenti MCP locali
+The server only works on the data you pass to it. It does not connect to the internet, ask for keys, save files or create videos. Reading and speaking speeds are estimates you can change. Your assistant handles the conversation according to its own settings.
 
-| Strumento | Che cosa fa | Esempio |
-|---|---|---|
-| `cinema_scaletta` | Calcola inizio e fine delle scene. Verifica durata, testi e voce | [scaletta.json](esempi/scaletta.json) |
-| `cinema_sottotitoli` | Crea un file SRT e segnala le battute difficili da leggere | [sottotitoli.json](esempi/sottotitoli.json) |
-| `cinema_richiesta` | Confronta una richiesta con il contratto delle API | [scena.json](esempi/scena.json) |
+## Cinema AVSOF API and MCP
 
-Il server lavora soltanto sui dati che gli passi. Non si collega a internet, non chiede chiavi, non salva file e non crea video. Le velocità di lettura e voce sono stime che puoi cambiare. Il tuo assistente tratta la conversazione secondo le proprie impostazioni.
+[openapi.json](openapi.json) describes five functions: projects, credits, quote, scene creation and status. You can import it into your own tools and check requests with `cinema_request`. An Italian copy is in [openapi.it.json](openapi.it.json).
 
-## API e MCP di Cinema AVSOF
+**Status on 26 December 2026:** the contract is public, but the service is not open to the public yet and `/mcp` does not respond. To receive a key when it opens, write to [info@avsof.com](mailto:info@avsof.com). Creating videos uses credits and always requires an approved quote.
 
-[openapi.json](openapi.json) descrive cinque funzioni: progetti, crediti, preventivo, creazione di una scena e stato. Puoi importarlo nei tuoi strumenti e verificare le richieste con `cinema_richiesta`.
-
-**Stato al 25 dicembre 2026:** il contratto è pubblico, ma il servizio non risponde ancora agli indirizzi `/api/v1` e `/mcp`. Per ricevere una chiave quando sarà attivo scrivi a [info@avsof.com](mailto:info@avsof.com). La creazione di video usa crediti e richiede sempre un preventivo approvato.
-
-Quando il servizio sarà attivo, il collegamento sarà:
+Once the service is open, you will connect it like this:
 
 ```sh
 claude mcp add --transport http cinema https://cinema.avsof.com/mcp --header "Authorization: Bearer $CINEMA_KEY"
 ```
 
-## Per chi sviluppa
+## For developers
 
 ```sh
 npm ci
@@ -74,6 +74,34 @@ npm run build
 npm test
 ```
 
-I manifesti e il server in `server/` e `plugins/` sono generati da `npm run build`. Le licenze delle librerie incluse sono in [LICENZE-LIBRERIE.txt](server/LICENZE-LIBRERIE.txt). Skill, strumenti e testi: © AVSOF di Enrico Bisco.
+`npm run build` generates the manifests and the server in `server/` and `plugins/`. Licences of the bundled libraries are in [THIRD-PARTY-LICENSES.txt](server/THIRD-PARTY-LICENSES.txt). Skills, tools and texts: © AVSOF di Enrico Bisco.
 
-[Cinema AVSOF](https://cinema.avsof.com/) · [AVSOF](https://avsof.com/) · [FatturaFluida per Claude e Codex](https://github.com/enrybisco/fatturafluida-skills)
+**Upgrading from 1.0.0:** skills, tools and fields now have English names. Reinstall the package.
+
+---
+
+## Italiano
+
+**Hai 15 secondi: le scene ci stanno, i testi si leggono, la voce arriva in fondo?** Questo pacchetto ti accompagna dall'idea alla scaletta, controlla i tempi e prepara i sottotitoli. Funziona sul tuo computer, senza account Cinema.
+
+**Installazione.** Usa i comandi in [Try it](#try-it): scegli un solo metodo. La singola skill contiene le istruzioni, il pacchetto completo aggiunge gli strumenti, che richiedono Node.js 22 o successivo. Poi chiedi, ad esempio: «Prepara la scaletta di un Reel di 15 secondi per un laboratorio di ceramica e controlla i tempi».
+
+| Che cosa vuoi fare | Skill |
+|---|---|
+| Definire l'idea | `cinema-concept` |
+| Dividere il video in scene | `cinema-storyboard` |
+| Descrivere una scena | `cinema-shot` |
+| Adattare il formato | `cinema-formats` |
+| Scrivere testi e sottotitoli | `cinema-captions` |
+| Controllare prima di pubblicare | `cinema-review` |
+| Preparare le richieste API | `cinema-api` |
+
+Ogni skill ha le istruzioni in inglese e, sotto, in italiano.
+
+**Strumenti.** `cinema_storyboard` controlla i tempi delle scene, `cinema_subtitles` crea il file SRT, `cinema_request` confronta una richiesta con il contratto delle API. Lavorano soltanto sui dati che gli passi: non si collegano a internet, non chiedono chiavi, non salvano file e non creano video.
+
+**API e MCP.** Il contratto in italiano è in [openapi.it.json](openapi.it.json). Al 26 dicembre 2026 il servizio non è ancora aperto al pubblico: per ricevere una chiave quando lo sarà scrivi a [info@avsof.com](mailto:info@avsof.com). La creazione di video usa crediti e richiede sempre un preventivo approvato.
+
+**Aggiornamento dalla 1.0.0.** Skill, strumenti e campi hanno ora nomi inglesi: reinstalla il pacchetto.
+
+[Cinema AVSOF](https://cinema.avsof.com/) · [AVSOF](https://avsof.com/) · [FatturaFluida for Claude and Codex](https://github.com/enrybisco/fatturafluida-skills)

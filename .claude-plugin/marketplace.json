@@ -4,14 +4,14 @@
     "name": "AVSOF Bisco Enrico"
   },
   "metadata": {
-    "description": "Prepara un video breve: idea, scaletta, scene, testi, sottotitoli e richieste API. Plan short videos, storyboards and subtitles."
+    "description": "Plan a short video: concept, storyboard, shots, on-screen text, subtitles and API requests. Italiano: prepara un video breve, dall'idea ai sottotitoli."
   },
   "plugins": [
     {
       "name": "cinema-avsof",
-      "description": "Prepara un video breve: idea, scaletta, scene, testi, sottotitoli e richieste API. Plan short videos, storyboards and subtitles.",
+      "description": "Plan a short video: concept, storyboard, shots, on-screen text, subtitles and API requests. Italiano: prepara un video breve, dall'idea ai sottotitoli.",
       "source": "./",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
@@ -19,69 +19,69 @@
     },
     {
       "name": "cinema-api",
-      "description": "Prepara e controlla le richieste per le API e il collegamento MCP di Cinema AVSOF: progetti, crediti, preventivo, creazione della scena e stato. Cinema AVSOF video API and remote MCP integration.",
+      "description": "Prepare and check requests for the Cinema AVSOF API and MCP connection: projects, credits, quote, scene creation and status. Italiano: Prepara e controlla le richieste per le API e il collegamento MCP di Cinema AVSOF: progetti, crediti, preventivo, creazione della scena e stato.",
       "source": "./skills/cinema-api",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-controllo",
-      "description": "Controlla un video o una scaletta prima della pubblicazione: chiarezza, tempi, continuità, diritti, consenso e contenuti creati con l'IA. Pre-publication video review and rights checklist.",
-      "source": "./skills/cinema-controllo",
-      "version": "1.0.0",
+      "name": "cinema-captions",
+      "description": "Write on-screen text, voice-over and subtitles for a short video and create the SRT file. Use for opening lines, captions, calls to action or subtitles. Italiano: Scrive testi sullo schermo, voce e sottotitoli per un video breve e crea il file SRT. Usa per frasi d'apertura, didascalie, invito finale o sottotitoli.",
+      "source": "./skills/cinema-captions",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-formati",
-      "description": "Adatta un video a Reel, TikTok, Shorts, sito o presentazione: formato, inquadratura, zona leggibile e versioni da preparare. Adapt video aspect ratio and framing for social platforms.",
-      "source": "./skills/cinema-formati",
-      "version": "1.0.0",
+      "name": "cinema-concept",
+      "description": "Turn a vague request into a clear idea for a short video: audience, goal, message and call to action. Use for reels, ads, product or social videos. Italiano: Trasforma una richiesta vaga in un'idea chiara per un video breve: pubblico, obiettivo, messaggio e azione finale. Usa per reel, spot, video di prodotto o social.",
+      "source": "./skills/cinema-concept",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-idea",
-      "description": "Trasforma una richiesta vaga in un'idea chiara per un video breve: pubblico, obiettivo, messaggio e azione finale. Usa per reel, spot, video di prodotto o social. Short video concept and creative brief.",
-      "source": "./skills/cinema-idea",
-      "version": "1.0.0",
+      "name": "cinema-formats",
+      "description": "Adapt a video to Reels, TikTok, Shorts, a website or a presentation: aspect ratio, framing, safe area and versions to export. Italiano: Adatta un video a Reel, TikTok, Shorts, sito o presentazione: formato, inquadratura, zona leggibile e versioni da preparare.",
+      "source": "./skills/cinema-formats",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-scaletta",
-      "description": "Divide un video in scene con durata, azione, inquadratura, testo e voce, e controlla che tutto stia nei tempi. Usa per scaletta, storyboard o lista delle riprese. Video storyboard and shot list with timing.",
-      "source": "./skills/cinema-scaletta",
-      "version": "1.0.0",
+      "name": "cinema-review",
+      "description": "Review a video or storyboard before publishing: clarity, timing, continuity, rights, consent and AI-generated content. Italiano: Controlla un video o una scaletta prima della pubblicazione: chiarezza, tempi, continuità, diritti, consenso e contenuti creati con l'IA.",
+      "source": "./skills/cinema-review",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-scena",
-      "description": "Scrive la descrizione completa di una singola scena video: soggetto, azione, luogo, inquadratura, movimento, luce e suono. Usa prima di girarla o di crearla con l'IA. Single shot description for filming or AI video.",
-      "source": "./skills/cinema-scena",
-      "version": "1.0.0",
+      "name": "cinema-shot",
+      "description": "Write the full description of a single video shot: subject, action, place, framing, camera movement, light and sound. Use before filming it or creating it with AI. Italiano: Scrive la descrizione completa di una singola scena video: soggetto, azione, luogo, inquadratura, movimento, luce e suono. Usa prima di girarla o di crearla con l'IA.",
+      "source": "./skills/cinema-shot",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"
       }
     },
     {
-      "name": "cinema-testi",
-      "description": "Scrive testi sullo schermo, voce e sottotitoli per un video breve e crea il file SRT. Usa per frasi d'apertura, didascalie, invito finale o sottotitoli. On-screen copy, voice-over and SRT subtitles.",
-      "source": "./skills/cinema-testi",
-      "version": "1.0.0",
+      "name": "cinema-storyboard",
+      "description": "Split a video into scenes with length, action, framing, on-screen text and voice-over, and check that everything fits the running time. Use for a storyboard, shot list or scene plan. Italiano: Divide un video in scene con durata, azione, inquadratura, testo e voce, e controlla che tutto stia nei tempi. Usa per scaletta, storyboard o lista delle riprese.",
+      "source": "./skills/cinema-storyboard",
+      "version": "2.0.0",
       "author": {
         "name": "AVSOF Bisco Enrico",
         "url": "https://avsof.com/"

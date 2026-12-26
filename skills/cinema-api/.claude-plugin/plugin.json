@@ -1,7 +1,7 @@
 {
   "name": "cinema-api",
-  "description": "Prepara e controlla le richieste per le API e il collegamento MCP di Cinema AVSOF: progetti, crediti, preventivo, creazione della scena e stato. Cinema AVSOF video API and remote MCP integration.",
-  "version": "1.0.0",
+  "description": "Prepare and check requests for the Cinema AVSOF API and MCP connection: projects, credits, quote, scene creation and status. Italiano: Prepara e controlla le richieste per le API e il collegamento MCP di Cinema AVSOF: progetti, crediti, preventivo, creazione della scena e stato.",
+  "version": "2.0.0",
   "author": {
     "name": "AVSOF Bisco Enrico",
     "url": "https://avsof.com/"

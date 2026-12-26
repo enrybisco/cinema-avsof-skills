@@ -1,0 +1,25 @@
+{
+  "durationSeconds": 15,
+  "scenes": [
+    {
+      "title": "Hands pick up the clay",
+      "seconds": 3,
+      "text": "Today a mug is born."
+    },
+    {
+      "title": "The wheel spins",
+      "seconds": 5,
+      "voice": "Every piece starts here, in the hands of its maker."
+    },
+    {
+      "title": "The mug leaves the kiln",
+      "seconds": 4,
+      "text": "Two firings. A thousand degrees."
+    },
+    {
+      "title": "The first coffee",
+      "seconds": 3,
+      "text": "Come and visit us."
+    }
+  ]
+}

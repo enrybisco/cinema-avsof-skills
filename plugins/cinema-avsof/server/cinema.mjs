@@ -1502,7 +1502,7 @@ var require_keyword = __commonJS({
       var _a3;
       let { gen, keyword, schema, parentSchema, $data, it } = cxt;
       checkAsyncKeyword(it, def);
-      let validate2 = !$data && def.compile ? def.compile.call(it.self, schema, parentSchema, it) : def.validate, validateRef = useKeyword(gen, keyword, validate2), valid = gen.let("valid");
+      let validate3 = !$data && def.compile ? def.compile.call(it.self, schema, parentSchema, it) : def.validate, validateRef = useKeyword(gen, keyword, validate3), valid = gen.let("valid");
       cxt.block$data(valid, validateKeyword), cxt.ok((_a3 = def.valid) !== null && _a3 !== void 0 ? _a3 : valid);
       function validateKeyword() {
         if (def.errors === !1)
@@ -2253,17 +2253,17 @@ var require_compile = __commonJS({
         this._compilations.add(sch), (0, validate_1.validateFunctionCode)(schemaCxt), gen.optimize(this.opts.code.optimize);
         let validateCode = gen.toString();
         sourceCode = `${gen.scopeRefs(names_1.default.scope)}return ${validateCode}`, this.opts.code.process && (sourceCode = this.opts.code.process(sourceCode, sch));
-        let validate2 = new Function(`${names_1.default.self}`, `${names_1.default.scope}`, sourceCode)(this, this.scope.get());
-        if (this.scope.value(validateName, { ref: validate2 }), validate2.errors = null, validate2.schema = sch.schema, validate2.schemaEnv = sch, sch.$async && (validate2.$async = !0), this.opts.code.source === !0 && (validate2.source = { validateName, validateCode, scopeValues: gen._values }), this.opts.unevaluated) {
+        let validate3 = new Function(`${names_1.default.self}`, `${names_1.default.scope}`, sourceCode)(this, this.scope.get());
+        if (this.scope.value(validateName, { ref: validate3 }), validate3.errors = null, validate3.schema = sch.schema, validate3.schemaEnv = sch, sch.$async && (validate3.$async = !0), this.opts.code.source === !0 && (validate3.source = { validateName, validateCode, scopeValues: gen._values }), this.opts.unevaluated) {
           let { props, items } = schemaCxt;
-          validate2.evaluated = {
+          validate3.evaluated = {
             props: props instanceof codegen_1.Name ? void 0 : props,
             items: items instanceof codegen_1.Name ? void 0 : items,
             dynamicProps: props instanceof codegen_1.Name,
             dynamicItems: items instanceof codegen_1.Name
-          }, validate2.source && (validate2.source.evaluated = (0, codegen_1.stringify)(validate2.evaluated));
+          }, validate3.source && (validate3.source.evaluated = (0, codegen_1.stringify)(validate3.evaluated));
         }
-        return sch.validate = validate2, sch;
+        return sch.validate = validate3, sch;
       } catch (e) {
         throw delete sch.validate, delete sch.validateName, sourceCode && this.logger.error("Error compiling schema, function code:", sourceCode), e;
       } finally {
@@ -5180,8 +5180,8 @@ var require_formats = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: !0 });
     exports.formatNames = exports.fastFormats = exports.fullFormats = void 0;
-    function fmtDef(validate2, compare) {
-      return { validate: validate2, compare };
+    function fmtDef(validate3, compare) {
+      return { validate: validate3, compare };
     }
     exports.fullFormats = {
       // date: http://tools.ietf.org/html/rfc3339#section-5.6
@@ -5444,8 +5444,8 @@ var require_dynamicAnchor = __commonJS({
     function dynamicAnchor(cxt, anchor2) {
       let { gen, it } = cxt;
       it.schemaEnv.root.dynamicAnchors[anchor2] = !0;
-      let v = (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`, validate2 = it.errSchemaPath === "#" ? it.validateName : _getValidate(cxt);
-      gen.if((0, codegen_1._)`!${v}`, () => gen.assign(v, validate2));
+      let v = (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`, validate3 = it.errSchemaPath === "#" ? it.validateName : _getValidate(cxt);
+      gen.if((0, codegen_1._)`!${v}`, () => gen.assign(v, validate3));
     }
     exports.dynamicAnchor = dynamicAnchor;
     function _getValidate(cxt) {
@@ -5485,10 +5485,10 @@ var require_dynamicRef = __commonJS({
         } else
           _callRef(it.validateName, valid)();
       }
-      function _callRef(validate2, valid) {
+      function _callRef(validate3, valid) {
         return valid ? () => gen.block(() => {
-          (0, ref_1.callRef)(cxt, validate2), gen.let(valid, !0);
-        }) : () => (0, ref_1.callRef)(cxt, validate2);
+          (0, ref_1.callRef)(cxt, validate3), gen.let(valid, !0);
+        }) : () => (0, ref_1.callRef)(cxt, validate3);
       }
     }
     exports.dynamicRef = dynamicRef;
@@ -9460,14 +9460,14 @@ function deferProp(target, key, getter) {
 function putProp(target, key, value) {
   key in target ? assignProp(target, key, value) : target[key] = value;
 }
-function mirrorShape(target, source, keys, wrap) {
+function mirrorShape(target, source, keys, wrap2) {
   let raw = sourceShape(source);
   for (let key of keys) {
     let desc = Object.getOwnPropertyDescriptor(raw, key);
     desc.enumerable && (desc.get ? deferProp(target, key, () => {
       let value = source._zod.def.shape[key];
-      return wrap ? wrap(value, key) : value;
-    }) : putProp(target, key, wrap ? wrap(desc.value, key) : desc.value));
+      return wrap2 ? wrap2(value, key) : value;
+    }) : putProp(target, key, wrap2 ? wrap2(desc.value, key) : desc.value));
   }
 }
 function mirrorProps(target, source) {
@@ -25561,13 +25561,13 @@ var PromptReferenceSchema = object2({
   method: literal("completion/complete"),
   params: CompleteRequestParamsSchema
 });
-function assertCompleteRequestPrompt(request) {
-  if (request.params.ref.type !== "ref/prompt")
-    throw new TypeError(`Expected CompleteRequestPrompt, but got ${request.params.ref.type}`);
+function assertCompleteRequestPrompt(request2) {
+  if (request2.params.ref.type !== "ref/prompt")
+    throw new TypeError(`Expected CompleteRequestPrompt, but got ${request2.params.ref.type}`);
 }
-function assertCompleteRequestResourceTemplate(request) {
-  if (request.params.ref.type !== "ref/resource")
-    throw new TypeError(`Expected CompleteRequestResourceTemplate, but got ${request.params.ref.type}`);
+function assertCompleteRequestResourceTemplate(request2) {
+  if (request2.params.ref.type !== "ref/resource")
+    throw new TypeError(`Expected CompleteRequestResourceTemplate, but got ${request2.params.ref.type}`);
 }
 var CompleteResultSchema = ResultSchema.extend({
   completion: looseObject({
@@ -26745,16 +26745,16 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
       PingRequestSchema,
       // Automatic pong by default.
       (_request) => ({})
-    ), this._taskStore = _options?.taskStore, this._taskMessageQueue = _options?.taskMessageQueue, this._taskStore && (this.setRequestHandler(GetTaskRequestSchema, async (request, extra) => {
-      let task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+    ), this._taskStore = _options?.taskStore, this._taskMessageQueue = _options?.taskMessageQueue, this._taskStore && (this.setRequestHandler(GetTaskRequestSchema, async (request2, extra) => {
+      let task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
       if (!task)
         throw new McpError(ErrorCode.InvalidParams, "Failed to retrieve task: Task not found");
       return {
         ...task
       };
-    }), this.setRequestHandler(GetTaskPayloadRequestSchema, async (request, extra) => {
+    }), this.setRequestHandler(GetTaskPayloadRequestSchema, async (request2, extra) => {
       let handleTaskResult = async () => {
-        let taskId = request.params.taskId;
+        let taskId = request2.params.taskId;
         if (!await this._taskStore.getTask(taskId, extra.sessionId))
           throw new McpError(ErrorCode.InvalidParams, `Task not found: ${taskId}`);
         if (this._taskMessageQueue) {
@@ -26798,9 +26798,9 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
         return await handleTaskResult();
       };
       return await handleTaskResult();
-    }), this.setRequestHandler(ListTasksRequestSchema, async (request, extra) => {
+    }), this.setRequestHandler(ListTasksRequestSchema, async (request2, extra) => {
       try {
-        let { tasks, nextCursor } = await this._taskStore.listTasks(request.params?.cursor, extra.sessionId);
+        let { tasks, nextCursor } = await this._taskStore.listTasks(request2.params?.cursor, extra.sessionId);
         return {
           tasks,
           nextCursor,
@@ -26809,17 +26809,17 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
       } catch (error62) {
         throw new McpError(ErrorCode.InvalidParams, `Failed to list tasks: ${error62 instanceof Error ? error62.message : String(error62)}`);
       }
-    }), this.setRequestHandler(CancelTaskRequestSchema, async (request, extra) => {
+    }), this.setRequestHandler(CancelTaskRequestSchema, async (request2, extra) => {
       try {
-        let task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+        let task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
         if (!task)
-          throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request.params.taskId}`);
+          throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request2.params.taskId}`);
         if (isTerminal(task.status))
           throw new McpError(ErrorCode.InvalidParams, `Cannot cancel task in terminal status: ${task.status}`);
-        await this._taskStore.updateTaskStatus(request.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId), this._clearTaskQueue(request.params.taskId, extra.sessionId);
-        let cancelledTask = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
+        await this._taskStore.updateTaskStatus(request2.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId), this._clearTaskQueue(request2.params.taskId, extra.sessionId);
+        let cancelledTask = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
         if (!cancelledTask)
-          throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request.params.taskId}`);
+          throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request2.params.taskId}`);
         return {
           _meta: {},
           ...cancelledTask
@@ -26903,8 +26903,8 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
     let handler = this._notificationHandlers.get(notification.method) ?? this.fallbackNotificationHandler;
     handler !== void 0 && Promise.resolve().then(() => handler(notification)).catch((error62) => this._onerror(new Error(`Uncaught error in notification handler: ${error62}`)));
   }
-  _onrequest(request, extra) {
-    let handler = this._requestHandlers.get(request.method) ?? this.fallbackRequestHandler, capturedTransport = this._transport, relatedTaskId = request.params?._meta?.[RELATED_TASK_META_KEY]?.taskId, sessionId = capturedTransport?.sessionId, store = this._taskStore, relatedTaskFound = !0, relatedTaskLookup;
+  _onrequest(request2, extra) {
+    let handler = this._requestHandlers.get(request2.method) ?? this.fallbackRequestHandler, capturedTransport = this._transport, relatedTaskId = request2.params?._meta?.[RELATED_TASK_META_KEY]?.taskId, sessionId = capturedTransport?.sessionId, store = this._taskStore, relatedTaskFound = !0, relatedTaskLookup;
     if (relatedTaskId && store && this._taskMessageQueue && sessionId !== void 0 && (relatedTaskFound = !1, relatedTaskLookup = (async () => {
       if (!await store.getTask(relatedTaskId, sessionId))
         throw new McpError(ErrorCode.InvalidParams, `Task not found: ${relatedTaskId}`);
@@ -26912,7 +26912,7 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
     })()), handler === void 0) {
       let errorResponse = {
         jsonrpc: "2.0",
-        id: request.id,
+        id: request2.id,
         error: {
           code: ErrorCode.MethodNotFound,
           message: "Method not found"
@@ -26929,27 +26929,27 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
       return;
     }
     let abortController = new AbortController();
-    this._requestHandlerAbortControllers.set(request.id, abortController);
-    let taskCreationParams = isTaskAugmentedRequestParams(request.params) ? request.params.task : void 0, taskStore = this._taskStore ? this.requestTaskStore(request, capturedTransport?.sessionId) : void 0, fullExtra = {
+    this._requestHandlerAbortControllers.set(request2.id, abortController);
+    let taskCreationParams = isTaskAugmentedRequestParams(request2.params) ? request2.params.task : void 0, taskStore = this._taskStore ? this.requestTaskStore(request2, capturedTransport?.sessionId) : void 0, fullExtra = {
       signal: abortController.signal,
       sessionId: capturedTransport?.sessionId,
-      _meta: request.params?._meta,
+      _meta: request2.params?._meta,
       sendNotification: async (notification) => {
         if (abortController.signal.aborted)
           return;
-        let notificationOptions = { relatedRequestId: request.id };
+        let notificationOptions = { relatedRequestId: request2.id };
         relatedTaskId && (notificationOptions.relatedTask = { taskId: relatedTaskId }), await this.notification(notification, notificationOptions);
       },
       sendRequest: async (r, resultSchema, options) => {
         if (abortController.signal.aborted)
           throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
-        let requestOptions = { ...options, relatedRequestId: request.id };
+        let requestOptions = { ...options, relatedRequestId: request2.id };
         relatedTaskId && !requestOptions.relatedTask && (requestOptions.relatedTask = { taskId: relatedTaskId });
         let effectiveTaskId = requestOptions.relatedTask?.taskId ?? relatedTaskId;
         return effectiveTaskId && taskStore && await taskStore.updateTaskStatus(effectiveTaskId, "input_required"), await this.request(r, resultSchema, requestOptions);
       },
       authInfo: extra?.authInfo,
-      requestId: request.id,
+      requestId: request2.id,
       requestInfo: extra?.requestInfo,
       taskId: relatedTaskId,
       taskStore,
@@ -26960,14 +26960,14 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
     (relatedTaskLookup ?? Promise.resolve()).then(() => {
       if (relatedTaskLookup && abortController.signal.aborted)
         throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
-      taskCreationParams && this.assertTaskHandlerCapability(request.method);
-    }).then(() => handler(request, fullExtra)).then(async (result) => {
+      taskCreationParams && this.assertTaskHandlerCapability(request2.method);
+    }).then(() => handler(request2, fullExtra)).then(async (result) => {
       if (abortController.signal.aborted)
         return;
       let response = {
         result,
         jsonrpc: "2.0",
-        id: request.id
+        id: request2.id
       };
       relatedTaskId && this._taskMessageQueue ? await this._enqueueTaskMessage(relatedTaskId, {
         type: "response",
@@ -26979,7 +26979,7 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
         return;
       let errorResponse = {
         jsonrpc: "2.0",
-        id: request.id,
+        id: request2.id,
         error: {
           code: Number.isSafeInteger(error62.code) ? error62.code : ErrorCode.InternalError,
           message: error62.message ?? "Internal error",
@@ -26992,7 +26992,7 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
         timestamp: Date.now()
       }, capturedTransport?.sessionId) : await capturedTransport?.send(errorResponse);
     }).catch((error62) => this._onerror(new Error(`Failed to send response: ${error62}`))).finally(() => {
-      this._requestHandlerAbortControllers.get(request.id) === abortController && this._requestHandlerAbortControllers.delete(request.id);
+      this._requestHandlerAbortControllers.get(request2.id) === abortController && this._requestHandlerAbortControllers.delete(request2.id);
     });
   }
   _onprogress(notification) {
@@ -27079,11 +27079,11 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.requestStream()` to access this method.
    */
-  async *requestStream(request, resultSchema, options) {
+  async *requestStream(request2, resultSchema, options) {
     let { task } = options ?? {};
     if (!task) {
       try {
-        yield { type: "result", result: await this.request(request, resultSchema, options) };
+        yield { type: "result", result: await this.request(request2, resultSchema, options) };
       } catch (error62) {
         yield {
           type: "error",
@@ -27094,7 +27094,7 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
     }
     let taskId;
     try {
-      let createResult = await this.request(request, CreateTaskResultSchema, options);
+      let createResult = await this.request(request2, CreateTaskResultSchema, options);
       if (createResult.task)
         taskId = createResult.task.taskId, yield { type: "taskCreated", task: createResult.task };
       else
@@ -27130,7 +27130,7 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
    *
    * Do not use this method to emit notifications! Use notification() instead.
    */
-  request(request, resultSchema, options) {
+  request(request2, resultSchema, options) {
     let { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
     return new Promise((resolve, reject) => {
       let earlyReject = (error62) => {
@@ -27142,21 +27142,21 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
       }
       if (this._options?.enforceStrictCapabilities === !0)
         try {
-          this.assertCapabilityForMethod(request.method), task && this.assertTaskCapability(request.method);
+          this.assertCapabilityForMethod(request2.method), task && this.assertTaskCapability(request2.method);
         } catch (e) {
           earlyReject(e);
           return;
         }
       options?.signal?.throwIfAborted();
       let messageId = this._requestMessageId++, jsonrpcRequest = {
-        ...request,
+        ...request2,
         jsonrpc: "2.0",
         id: messageId
       };
       options?.onprogress && (this._progressHandlers.set(messageId, options.onprogress), jsonrpcRequest.params = {
-        ...request.params,
+        ...request2.params,
         _meta: {
-          ...request.params?._meta || {},
+          ...request2.params?._meta || {},
           progressToken: messageId
         }
       }), task && (jsonrpcRequest.params = {
@@ -27320,8 +27320,8 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
    */
   setRequestHandler(requestSchema, handler) {
     let method = getMethodLiteral(requestSchema);
-    this.assertRequestHandlerCapability(method), this._requestHandlers.set(method, (request, extra) => {
-      let parsed = parseWithCompat(requestSchema, request);
+    this.assertRequestHandlerCapability(method), this._requestHandlers.set(method, (request2, extra) => {
+      let parsed = parseWithCompat(requestSchema, request2);
       return Promise.resolve(handler(parsed, extra));
     });
   }
@@ -27422,17 +27422,17 @@ var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4, Protocol = class {
       }, { once: !0 });
     });
   }
-  requestTaskStore(request, sessionId) {
+  requestTaskStore(request2, sessionId) {
     let taskStore = this._taskStore;
     if (!taskStore)
       throw new Error("No task store configured");
     return {
       createTask: async (taskParams) => {
-        if (!request)
+        if (!request2)
           throw new Error("No request provided");
-        return await taskStore.createTask(taskParams, request.id, {
-          method: request.method,
-          params: request.params
+        return await taskStore.createTask(taskParams, request2.id, {
+          method: request2.method,
+          params: request2.params
         }, sessionId);
       },
       getTask: async (taskId) => {
@@ -27565,8 +27565,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  requestStream(request, resultSchema, options) {
-    return this._server.requestStream(request, resultSchema, options);
+  requestStream(request2, resultSchema, options) {
+    return this._server.requestStream(request2, resultSchema, options);
   }
   /**
    * Sends a sampling request and returns an AsyncGenerator that yields response messages.
@@ -27785,8 +27785,8 @@ var Server = class extends Protocol {
     super(options), this._serverInfo = _serverInfo, this._loggingLevels = /* @__PURE__ */ new Map(), this.LOG_LEVEL_SEVERITY = new Map(LoggingLevelSchema.options.map((level, index) => [level, index])), this.isMessageIgnored = (level, sessionId) => {
       let currentLevel = this._loggingLevels.get(sessionId);
       return currentLevel ? this.LOG_LEVEL_SEVERITY.get(level) < this.LOG_LEVEL_SEVERITY.get(currentLevel) : !1;
-    }, this._capabilities = options?.capabilities ?? {}, this._instructions = options?.instructions, this._jsonSchemaValidator = options?.jsonSchemaValidator ?? new AjvJsonSchemaValidator(), this.setRequestHandler(InitializeRequestSchema, (request) => this._oninitialize(request)), this.setNotificationHandler(InitializedNotificationSchema, () => this.oninitialized?.()), this._capabilities.logging && this.setRequestHandler(SetLevelRequestSchema, async (request, extra) => {
-      let transportSessionId = extra.sessionId || extra.requestInfo?.headers["mcp-session-id"] || void 0, { level } = request.params, parseResult = LoggingLevelSchema.safeParse(level);
+    }, this._capabilities = options?.capabilities ?? {}, this._instructions = options?.instructions, this._jsonSchemaValidator = options?.jsonSchemaValidator ?? new AjvJsonSchemaValidator(), this.setRequestHandler(InitializeRequestSchema, (request2) => this._oninitialize(request2)), this.setNotificationHandler(InitializedNotificationSchema, () => this.oninitialized?.()), this._capabilities.logging && this.setRequestHandler(SetLevelRequestSchema, async (request2, extra) => {
+      let transportSessionId = extra.sessionId || extra.requestInfo?.headers["mcp-session-id"] || void 0, { level } = request2.params, parseResult = LoggingLevelSchema.safeParse(level);
       return parseResult.success && this._loggingLevels.set(transportSessionId, parseResult.data), {};
     });
   }
@@ -27823,13 +27823,13 @@ var Server = class extends Protocol {
     if (typeof methodValue != "string")
       throw new Error("Schema method literal must be a string");
     if (methodValue === "tools/call") {
-      let wrappedHandler = async (request, extra) => {
-        let validatedRequest = safeParse2(CallToolRequestSchema, request);
+      let wrappedHandler = async (request2, extra) => {
+        let validatedRequest = safeParse2(CallToolRequestSchema, request2);
         if (!validatedRequest.success) {
           let errorMessage = validatedRequest.error instanceof Error ? validatedRequest.error.message : String(validatedRequest.error);
           throw new McpError(ErrorCode.InvalidParams, `Invalid tools/call request: ${errorMessage}`);
         }
-        let { params } = validatedRequest.data, result = await Promise.resolve(handler(request, extra));
+        let { params } = validatedRequest.data, result = await Promise.resolve(handler(request2, extra));
         if (params.task) {
           let taskValidationResult = safeParse2(CreateTaskResultSchema, result);
           if (!taskValidationResult.success) {
@@ -27941,9 +27941,9 @@ var Server = class extends Protocol {
   assertTaskHandlerCapability(method) {
     this._capabilities && assertToolsCallTaskCapability(this._capabilities.tasks?.requests, method, "Server");
   }
-  async _oninitialize(request) {
-    let requestedVersion = request.params.protocolVersion;
-    return this._clientCapabilities = request.params.capabilities, this._clientVersion = request.params.clientInfo, {
+  async _oninitialize(request2) {
+    let requestedVersion = request2.params.protocolVersion;
+    return this._clientCapabilities = request2.params.capabilities, this._clientVersion = request2.params.clientInfo, {
       protocolVersion: SUPPORTED_PROTOCOL_VERSIONS.includes(requestedVersion) ? requestedVersion : LATEST_PROTOCOL_VERSION,
       capabilities: this.getCapabilities(),
       serverInfo: this._serverInfo,
@@ -28227,22 +28227,22 @@ var McpServer = class {
         }
         return toolDefinition;
       })
-    })), this.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+    })), this.server.setRequestHandler(CallToolRequestSchema, async (request2, extra) => {
       try {
-        let tool = this._registeredTools[request.params.name];
+        let tool = this._registeredTools[request2.params.name];
         if (!tool)
-          throw new McpError(ErrorCode.InvalidParams, `Tool ${request.params.name} not found`);
+          throw new McpError(ErrorCode.InvalidParams, `Tool ${request2.params.name} not found`);
         if (!tool.enabled)
-          throw new McpError(ErrorCode.InvalidParams, `Tool ${request.params.name} disabled`);
-        let isTaskRequest = !!request.params.task, taskSupport = tool.execution?.taskSupport, isTaskHandler = "createTask" in tool.handler;
+          throw new McpError(ErrorCode.InvalidParams, `Tool ${request2.params.name} disabled`);
+        let isTaskRequest = !!request2.params.task, taskSupport = tool.execution?.taskSupport, isTaskHandler = "createTask" in tool.handler;
         if ((taskSupport === "required" || taskSupport === "optional") && !isTaskHandler)
-          throw new McpError(ErrorCode.InternalError, `Tool ${request.params.name} has taskSupport '${taskSupport}' but was not registered with registerToolTask`);
+          throw new McpError(ErrorCode.InternalError, `Tool ${request2.params.name} has taskSupport '${taskSupport}' but was not registered with registerToolTask`);
         if (taskSupport === "required" && !isTaskRequest)
-          throw new McpError(ErrorCode.MethodNotFound, `Tool ${request.params.name} requires task augmentation (taskSupport: 'required')`);
+          throw new McpError(ErrorCode.MethodNotFound, `Tool ${request2.params.name} requires task augmentation (taskSupport: 'required')`);
         if (taskSupport === "optional" && !isTaskRequest && isTaskHandler)
-          return await this.handleAutomaticTaskPolling(tool, request, extra);
-        let args = await this.validateToolInput(tool, request.params.arguments, request.params.name), result = await this.executeToolHandler(tool, args, extra);
-        return isTaskRequest || await this.validateToolOutput(tool, result, request.params.name), result;
+          return await this.handleAutomaticTaskPolling(tool, request2, extra);
+        let args = await this.validateToolInput(tool, request2.params.arguments, request2.params.name), result = await this.executeToolHandler(tool, args, extra);
+        return isTaskRequest || await this.validateToolOutput(tool, result, request2.params.name), result;
       } catch (error62) {
         if (error62 instanceof McpError && error62.code === ErrorCode.UrlElicitationRequired)
           throw error62;
@@ -28324,10 +28324,10 @@ var McpServer = class {
   /**
    * Handles automatic task polling for tools with taskSupport 'optional'.
    */
-  async handleAutomaticTaskPolling(tool, request, extra) {
+  async handleAutomaticTaskPolling(tool, request2, extra) {
     if (!extra.taskStore)
       throw new Error("No task store provided for task-capable tool.");
-    let args = await this.validateToolInput(tool, request.params.arguments, request.params.name), handler = tool.handler, taskExtra = { ...extra, taskStore: extra.taskStore }, createTaskResult = args ? await Promise.resolve(handler.createTask(args, taskExtra)) : (
+    let args = await this.validateToolInput(tool, request2.params.arguments, request2.params.name), handler = tool.handler, taskExtra = { ...extra, taskStore: extra.taskStore }, createTaskResult = args ? await Promise.resolve(handler.createTask(args, taskExtra)) : (
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await Promise.resolve(handler.createTask(taskExtra))
     ), taskId = createTaskResult.task.taskId, task = createTaskResult.task, pollInterval = task.pollInterval ?? 5e3;
@@ -28343,18 +28343,18 @@ var McpServer = class {
   setCompletionRequestHandler() {
     this._completionHandlerInitialized || (this.server.assertCanSetRequestHandler(getMethodValue(CompleteRequestSchema)), this.server.registerCapabilities({
       completions: {}
-    }), this.server.setRequestHandler(CompleteRequestSchema, async (request) => {
-      switch (request.params.ref.type) {
+    }), this.server.setRequestHandler(CompleteRequestSchema, async (request2) => {
+      switch (request2.params.ref.type) {
         case "ref/prompt":
-          return assertCompleteRequestPrompt(request), this.handlePromptCompletion(request, request.params.ref);
+          return assertCompleteRequestPrompt(request2), this.handlePromptCompletion(request2, request2.params.ref);
         case "ref/resource":
-          return assertCompleteRequestResourceTemplate(request), this.handleResourceCompletion(request, request.params.ref);
+          return assertCompleteRequestResourceTemplate(request2), this.handleResourceCompletion(request2, request2.params.ref);
         default:
-          throw new McpError(ErrorCode.InvalidParams, `Invalid completion reference: ${request.params.ref}`);
+          throw new McpError(ErrorCode.InvalidParams, `Invalid completion reference: ${request2.params.ref}`);
       }
     }), this._completionHandlerInitialized = !0);
   }
-  async handlePromptCompletion(request, ref) {
+  async handlePromptCompletion(request2, ref) {
     let prompt = this._registeredPrompts[ref.name];
     if (!prompt)
       throw new McpError(ErrorCode.InvalidParams, `Prompt ${ref.name} not found`);
@@ -28362,26 +28362,26 @@ var McpServer = class {
       throw new McpError(ErrorCode.InvalidParams, `Prompt ${ref.name} disabled`);
     if (!prompt.argsSchema)
       return EMPTY_COMPLETION_RESULT;
-    let field = getObjectShape(prompt.argsSchema)?.[request.params.argument.name];
+    let field = getObjectShape(prompt.argsSchema)?.[request2.params.argument.name];
     if (!isCompletable(field))
       return EMPTY_COMPLETION_RESULT;
     let completer = getCompleter(field);
     if (!completer)
       return EMPTY_COMPLETION_RESULT;
-    let suggestions = await completer(request.params.argument.value, request.params.context);
+    let suggestions = await completer(request2.params.argument.value, request2.params.context);
     return createCompletionResult(suggestions);
   }
-  async handleResourceCompletion(request, ref) {
+  async handleResourceCompletion(request2, ref) {
     let template = Object.values(this._registeredResourceTemplates).find((t) => t.resourceTemplate.uriTemplate.toString() === ref.uri);
     if (!template) {
       if (this._registeredResources[ref.uri])
         return EMPTY_COMPLETION_RESULT;
-      throw new McpError(ErrorCode.InvalidParams, `Resource template ${request.params.ref.uri} not found`);
+      throw new McpError(ErrorCode.InvalidParams, `Resource template ${request2.params.ref.uri} not found`);
     }
-    let completer = template.resourceTemplate.completeCallback(request.params.argument.name);
+    let completer = template.resourceTemplate.completeCallback(request2.params.argument.name);
     if (!completer)
       return EMPTY_COMPLETION_RESULT;
-    let suggestions = await completer(request.params.argument.value, request.params.context);
+    let suggestions = await completer(request2.params.argument.value, request2.params.context);
     return createCompletionResult(suggestions);
   }
   setResourceRequestHandlers() {
@@ -28389,7 +28389,7 @@ var McpServer = class {
       resources: {
         listChanged: !0
       }
-    }), this.server.setRequestHandler(ListResourcesRequestSchema, async (request, extra) => {
+    }), this.server.setRequestHandler(ListResourcesRequestSchema, async (request2, extra) => {
       let resources = Object.entries(this._registeredResources).filter(([_, resource]) => resource.enabled).map(([uri, resource]) => ({
         uri,
         name: resource.name,
@@ -28411,8 +28411,8 @@ var McpServer = class {
       name,
       uriTemplate: template.resourceTemplate.uriTemplate.toString(),
       ...template.metadata
-    })) })), this.server.setRequestHandler(ReadResourceRequestSchema, async (request, extra) => {
-      let uri = new URL(request.params.uri), resource = this._registeredResources[uri.toString()];
+    })) })), this.server.setRequestHandler(ReadResourceRequestSchema, async (request2, extra) => {
+      let uri = new URL(request2.params.uri), resource = this._registeredResources[uri.toString()];
       if (resource) {
         if (!resource.enabled)
           throw new McpError(ErrorCode.InvalidParams, `Resource ${uri} disabled`);
@@ -28438,17 +28438,17 @@ var McpServer = class {
         description: prompt.description,
         arguments: prompt.argsSchema ? promptArgumentsFromSchema(prompt.argsSchema) : void 0
       }))
-    })), this.server.setRequestHandler(GetPromptRequestSchema, async (request, extra) => {
-      let prompt = this._registeredPrompts[request.params.name];
+    })), this.server.setRequestHandler(GetPromptRequestSchema, async (request2, extra) => {
+      let prompt = this._registeredPrompts[request2.params.name];
       if (!prompt)
-        throw new McpError(ErrorCode.InvalidParams, `Prompt ${request.params.name} not found`);
+        throw new McpError(ErrorCode.InvalidParams, `Prompt ${request2.params.name} not found`);
       if (!prompt.enabled)
-        throw new McpError(ErrorCode.InvalidParams, `Prompt ${request.params.name} disabled`);
+        throw new McpError(ErrorCode.InvalidParams, `Prompt ${request2.params.name} disabled`);
       if (prompt.argsSchema) {
-        let argsObj = normalizeObjectSchema(prompt.argsSchema), parseResult = await safeParseAsync2(argsObj, request.params.arguments ?? {});
+        let argsObj = normalizeObjectSchema(prompt.argsSchema), parseResult = await safeParseAsync2(argsObj, request2.params.arguments ?? {});
         if (!parseResult.success) {
           let error62 = "error" in parseResult ? parseResult.error : "Unknown error", errorMessage = getParseErrorMessage(error62);
-          throw new McpError(ErrorCode.InvalidParams, `Invalid arguments for prompt ${request.params.name}: ${errorMessage}`);
+          throw new McpError(ErrorCode.InvalidParams, `Invalid arguments for prompt ${request2.params.name}: ${errorMessage}`);
         }
         let args = parseResult.data, cb = prompt.callback;
         return await Promise.resolve(cb(args, extra));
@@ -28782,118 +28782,118 @@ var StdioServerTransport = class {
   }
 };
 
-// src/strumenti.mjs
+// src/tools.mjs
 var import__ = __toESM(require__(), 1), import_ajv_formats2 = __toESM(require_dist(), 1);
 import { readFileSync } from "node:fs";
-var LETTURA = 15, PARLATO = 2.5, RIGA = 42, secondi = external_exports.number().positive().max(600), arrotonda = (n) => Math.round(n * 1e3) / 1e3, parole = (testo) => testo.trim().split(/\s+/u).filter(Boolean).length, ScalettaSchema = {
-  durataSecondi: secondi.describe("Durata totale del video."),
-  caratteriAlSecondo: external_exports.number().min(5).max(30).default(LETTURA).describe("Velocit\xE0 di lettura dei testi sullo schermo."),
-  paroleAlSecondo: external_exports.number().min(1).max(5).default(PARLATO).describe("Velocit\xE0 della voce."),
-  scene: external_exports.array(external_exports.object({
-    titolo: external_exports.string().min(1).max(160),
-    secondi,
-    testo: external_exports.string().max(600).default("").describe("Testo che compare sullo schermo."),
-    voce: external_exports.string().max(2e3).default("").describe("Parole pronunciate.")
+var READING = 15, SPEAKING = 2.5, LINE = 42, seconds = external_exports.number().positive().max(600), round = (n) => Math.round(n * 1e3) / 1e3, countWords = (text) => text.trim().split(/\s+/u).filter(Boolean).length, StoryboardSchema = {
+  durationSeconds: seconds.describe("Total length of the video."),
+  charactersPerSecond: external_exports.number().min(5).max(30).default(READING).describe("Reading speed for on-screen text."),
+  wordsPerSecond: external_exports.number().min(1).max(5).default(SPEAKING).describe("Speed of the voice-over."),
+  scenes: external_exports.array(external_exports.object({
+    title: external_exports.string().min(1).max(160),
+    seconds,
+    text: external_exports.string().max(600).default("").describe("Text shown on screen."),
+    voice: external_exports.string().max(2e3).default("").describe("Words spoken.")
   }).strict()).min(1).max(60)
 };
-function scaletta(dati) {
-  let { durataSecondi, caratteriAlSecondo, paroleAlSecondo, scene } = external_exports.object(ScalettaSchema).strict().parse(dati), verifiche = [], inizio = 0, righe = scene.map((scena, indice) => {
-    let fine = arrotonda(inizio + scena.secondi), lettura = arrotonda([...scena.testo.trim()].length / caratteriAlSecondo), parlato = arrotonda(parole(scena.voce) / paroleAlSecondo);
-    lettura > scena.secondi && verifiche.push(`Scena ${indice + 1}: servono circa ${lettura} s per leggere il testo, ne hai ${scena.secondi}.`), parlato > scena.secondi && verifiche.push(`Scena ${indice + 1}: servono circa ${parlato} s per dire la voce, ne hai ${scena.secondi}.`);
-    let riga = { scena: indice + 1, titolo: scena.titolo, inizio, fine, letturaSecondi: lettura, parlatoSecondi: parlato };
-    return inizio = fine, riga;
-  }), differenza = arrotonda(inizio - durataSecondi);
-  return differenza && verifiche.unshift(`Le scene durano ${inizio} s: ${Math.abs(differenza)} s in ${differenza > 0 ? "pi\xF9" : "meno"} rispetto ai ${durataSecondi} s previsti.`), { totaleSecondi: inizio, differenzaSecondi: differenza, scene: righe, verifiche };
+function storyboard(data) {
+  let { durationSeconds, charactersPerSecond, wordsPerSecond, scenes } = external_exports.object(StoryboardSchema).strict().parse(data), checks = [], start = 0, rows = scenes.map((scene, index) => {
+    let end = round(start + scene.seconds), reading = round([...scene.text.trim()].length / charactersPerSecond), speaking = round(countWords(scene.voice) / wordsPerSecond);
+    reading > scene.seconds && checks.push(`Scene ${index + 1}: the text takes about ${reading} s to read, you have ${scene.seconds}.`), speaking > scene.seconds && checks.push(`Scene ${index + 1}: the voice-over takes about ${speaking} s, you have ${scene.seconds}.`);
+    let row = { scene: index + 1, title: scene.title, start, end, readingSeconds: reading, speakingSeconds: speaking };
+    return start = end, row;
+  }), difference = round(start - durationSeconds);
+  return difference && checks.unshift(`The scenes last ${start} s: ${Math.abs(difference)} s ${difference > 0 ? "over" : "under"} the planned ${durationSeconds} s.`), { totalSeconds: start, differenceSeconds: difference, scenes: rows, checks };
 }
-var SottotitoliSchema = {
-  caratteriPerRiga: external_exports.number().int().min(20).max(60).default(RIGA),
-  caratteriAlSecondo: external_exports.number().min(5).max(30).default(LETTURA),
-  battute: external_exports.array(external_exports.object({
-    inizio: external_exports.number().min(0).max(36e3).describe("Secondi dall'inizio del video."),
-    fine: external_exports.number().positive().max(36e3),
-    testo: external_exports.string().trim().min(1).max(600)
+var SubtitlesSchema = {
+  charactersPerLine: external_exports.number().int().min(20).max(60).default(LINE),
+  charactersPerSecond: external_exports.number().min(5).max(30).default(READING),
+  cues: external_exports.array(external_exports.object({
+    start: external_exports.number().min(0).max(36e3).describe("Seconds from the start of the video."),
+    end: external_exports.number().positive().max(36e3),
+    text: external_exports.string().trim().min(1).max(600)
   }).strict()).min(1).max(1e3)
 };
-function tempo(valore) {
-  let ms = Math.round(valore * 1e3), parte = (n, cifre = 2) => String(n).padStart(cifre, "0");
-  return `${parte(Math.floor(ms / 36e5))}:${parte(Math.floor(ms / 6e4) % 60)}:${parte(Math.floor(ms / 1e3) % 60)},${parte(ms % 1e3, 3)}`;
+function timestamp(value) {
+  let ms = Math.round(value * 1e3), part = (n, digits = 2) => String(n).padStart(digits, "0");
+  return `${part(Math.floor(ms / 36e5))}:${part(Math.floor(ms / 6e4) % 60)}:${part(Math.floor(ms / 1e3) % 60)},${part(ms % 1e3, 3)}`;
 }
-function vaiACapo(testo, massimo) {
-  let righe = [""];
-  for (let parola of testo.split(/\s+/u)) {
-    let ultima = righe.at(-1);
-    ultima && [...ultima, ...parola].length + 1 > massimo ? righe.push(parola) : righe[righe.length - 1] = ultima ? `${ultima} ${parola}` : parola;
+function wrap(text, limit) {
+  let lines = [""];
+  for (let word of text.split(/\s+/u)) {
+    let last = lines.at(-1);
+    last && [...last, ...word].length + 1 > limit ? lines.push(word) : lines[lines.length - 1] = last ? `${last} ${word}` : word;
   }
-  return righe;
+  return lines;
 }
-function sottotitoli(dati) {
-  let { caratteriPerRiga, caratteriAlSecondo, battute } = external_exports.object(SottotitoliSchema).strict().parse(dati), verifiche = [];
-  return { srt: `${battute.map(({ inizio, fine, testo }, indice) => {
-    let numero = indice + 1;
-    if (fine <= inizio) throw new Error(`Battuta ${numero}: la fine deve venire dopo l'inizio.`);
-    indice && inizio < battute[indice - 1].fine && verifiche.push(`Battuta ${numero}: inizia prima che finisca la precedente.`);
-    let righe = vaiACapo(testo, caratteriPerRiga);
-    righe.length > 2 && verifiche.push(`Battuta ${numero}: occupa ${righe.length} righe, dividila in due.`), righe.some((riga) => [...riga].length > caratteriPerRiga) && verifiche.push(`Battuta ${numero}: una parola supera la larghezza della riga.`);
-    let velocita = arrotonda([...testo].length / (fine - inizio));
-    return velocita > caratteriAlSecondo && verifiche.push(`Battuta ${numero}: ${velocita} caratteri al secondo, difficile da leggere.`), `${numero}
-${tempo(inizio)} --> ${tempo(fine)}
-${righe.join(`
+function subtitles(data) {
+  let { charactersPerLine, charactersPerSecond, cues } = external_exports.object(SubtitlesSchema).strict().parse(data), checks = [];
+  return { srt: `${cues.map(({ start, end, text }, index) => {
+    let number4 = index + 1;
+    if (end <= start) throw new Error(`Cue ${number4}: the end must come after the start.`);
+    index && start < cues[index - 1].end && checks.push(`Cue ${number4}: starts before the previous one ends.`);
+    let lines = wrap(text, charactersPerLine);
+    lines.length > 2 && checks.push(`Cue ${number4}: takes ${lines.length} lines, split it in two.`), lines.some((line) => [...line].length > charactersPerLine) && checks.push(`Cue ${number4}: one word is wider than the line.`);
+    let speed = round([...text].length / (end - start));
+    return speed > charactersPerSecond && checks.push(`Cue ${number4}: ${speed} characters per second, hard to read.`), `${number4}
+${timestamp(start)} --> ${timestamp(end)}
+${lines.join(`
 `)}`;
   }).join(`
 
 `)}
-`, verifiche };
+`, checks };
 }
-var contratto = JSON.parse(readFileSync(new URL("../openapi.json", import.meta.url), "utf8")), schemaScena = contratto.paths["/api/v1/generations/quote"].post.requestBody.content["application/json"].schema, ajv = (0, import_ajv_formats2.default)(new import__.default({ allErrors: !0, strict: !1 })), valida = ajv.compile(schemaScena), RichiestaSchema = {
-  scena: external_exports.record(external_exports.string(), external_exports.unknown()).describe("Richiesta della scena, come nel file esempi/scena.json.")
+var contract = JSON.parse(readFileSync(new URL("../openapi.json", import.meta.url), "utf8")), sceneSchema = contract.paths["/api/v1/generations/quote"].post.requestBody.content["application/json"].schema, ajv = (0, import_ajv_formats2.default)(new import__.default({ allErrors: !0, strict: !1 })), validate2 = ajv.compile(sceneSchema), RequestSchema2 = {
+  scene: external_exports.record(external_exports.string(), external_exports.unknown()).describe("Scene request, as in examples/scene.json.")
 };
-function richiesta(dati) {
-  let { scena } = external_exports.object(RichiestaSchema).strict().parse(dati), verifiche = [];
-  if (!valida(scena)) for (let errore of valida.errors) {
-    let campo = errore.instancePath.slice(1).replaceAll("/", ".") || "richiesta", nome = errore.params.missingProperty ?? errore.params.additionalProperty, ammessi = errore.params.allowedValues?.join(", ");
-    verifiche.push(errore.keyword === "required" ? `Manca ${campo === "richiesta" ? "" : `${campo}.`}${nome}.` : errore.keyword === "additionalProperties" ? `Il campo ${nome} non \xE8 previsto in ${campo}.` : `${campo}: valore non ammesso${ammessi ? `. Scegli tra ${ammessi}` : ` (${errore.message})`}.`);
+function request(data) {
+  let { scene } = external_exports.object(RequestSchema2).strict().parse(data), checks = [];
+  if (!validate2(scene)) for (let error62 of validate2.errors) {
+    let field = error62.instancePath.slice(1).replaceAll("/", ".") || "request", name = error62.params.missingProperty ?? error62.params.additionalProperty, allowed = error62.params.allowedValues?.join(", ");
+    checks.push(error62.keyword === "required" ? `Missing ${field === "request" ? "" : `${field}.`}${name}.` : error62.keyword === "additionalProperties" ? `Unexpected field ${name} in ${field}.` : `${field}: value not allowed${allowed ? `. Choose from ${allowed}` : ` (${error62.message})`}.`);
   }
-  let { durationSeconds, sceneCount } = scena.brief ?? {};
-  return Number.isInteger(durationSeconds) && Number.isInteger(sceneCount) && sceneCount > 0 && (durationSeconds % sceneCount && verifiche.push(`${durationSeconds} s divisi per ${sceneCount} scene non danno secondi interi.`), Number.isInteger(scena.sceneIndex) && scena.sceneIndex >= sceneCount && verifiche.push(`sceneIndex deve essere minore di ${sceneCount}: la prima scena \xE8 0.`)), { valida: verifiche.length === 0, verifiche };
+  let { durationSeconds, sceneCount } = scene.brief ?? {};
+  return Number.isInteger(durationSeconds) && Number.isInteger(sceneCount) && sceneCount > 0 && (durationSeconds % sceneCount && checks.push(`${durationSeconds} s divided by ${sceneCount} scenes does not give whole seconds.`), Number.isInteger(scene.sceneIndex) && scene.sceneIndex >= sceneCount && checks.push(`sceneIndex must be lower than ${sceneCount}: the first scene is 0.`)), { valid: checks.length === 0, checks };
 }
-var STRUMENTI = [
+var TOOLS = [
   {
-    nome: "cinema_scaletta",
-    titolo: "Controlla la scaletta",
-    schema: ScalettaSchema,
-    esegui: scaletta,
-    descrizione: "Calcola inizio e fine di ogni scena e verifica durata totale, testi sullo schermo e voce. Check a video shot list and timing."
+    name: "cinema_storyboard",
+    title: "Check the storyboard",
+    schema: StoryboardSchema,
+    run: storyboard,
+    description: "Works out the start and end of each scene and checks total length, on-screen text and voice-over. Italiano: controlla i tempi della scaletta."
   },
   {
-    nome: "cinema_sottotitoli",
-    titolo: "Crea i sottotitoli",
-    schema: SottotitoliSchema,
-    esegui: sottotitoli,
-    descrizione: "Trasforma le battute in un file SRT e segnala quelle troppo lunghe o veloci. Create SRT subtitles."
+    name: "cinema_subtitles",
+    title: "Create the subtitles",
+    schema: SubtitlesSchema,
+    run: subtitles,
+    description: "Turns cues into an SRT file and flags the ones that are too long or too fast. Italiano: crea i sottotitoli SRT."
   },
   {
-    nome: "cinema_richiesta",
-    titolo: "Controlla la richiesta API",
-    schema: RichiestaSchema,
-    esegui: richiesta,
-    descrizione: "Verifica i dati di una scena rispetto alle API di Cinema AVSOF. Non invia dati e non usa crediti. Validate an API request offline."
+    name: "cinema_request",
+    title: "Check the API request",
+    schema: RequestSchema2,
+    run: request,
+    description: "Checks a scene request against the Cinema AVSOF API contract. It sends no data and uses no credits. Italiano: controlla una richiesta API senza inviarla."
   }
 ];
 
 // src/server.mjs
-var server = new McpServer({ name: "cinema-avsof-locale", title: "Cinema AVSOF \xB7 strumenti locali", version: "1.0.0" });
-for (let { nome, titolo, descrizione, schema, esegui } of STRUMENTI)
-  server.registerTool(nome, {
-    title: titolo,
-    description: descrizione,
+var server = new McpServer({ name: "cinema-avsof-local", title: "Cinema AVSOF \xB7 local tools", version: "2.0.0" });
+for (let { name, title, description, schema, run } of TOOLS)
+  server.registerTool(name, {
+    title,
+    description,
     inputSchema: schema,
     annotations: { readOnlyHint: !0, destructiveHint: !1, idempotentHint: !0, openWorldHint: !1 }
-  }, (dati) => {
+  }, (data) => {
     try {
-      let esito = esegui(dati);
-      return { content: [{ type: "text", text: JSON.stringify(esito, null, 2) }], structuredContent: esito };
-    } catch (errore) {
-      return { isError: !0, content: [{ type: "text", text: errore instanceof Error ? errore.message : "Dati non validi." }] };
+      let result = run(data);
+      return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };
+    } catch (error62) {
+      return { isError: !0, content: [{ type: "text", text: error62 instanceof Error ? error62.message : "Invalid data." }] };
     }
   });
 await server.connect(new StdioServerTransport());

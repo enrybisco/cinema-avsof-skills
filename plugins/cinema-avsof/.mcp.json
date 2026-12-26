@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "cinema-avsof-locale": {
+    "cinema-avsof-local": {
       "type": "stdio",
       "command": "node",
       "args": [

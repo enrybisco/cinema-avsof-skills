@@ -1,0 +1,14 @@
+{
+  "name": "cinema-storyboard",
+  "description": "Split a video into scenes with length, action, framing, on-screen text and voice-over, and check that everything fits the running time. Use for a storyboard, shot list or scene plan. Italiano: Divide un video in scene con durata, azione, inquadratura, testo e voce, e controlla che tutto stia nei tempi. Usa per scaletta, storyboard o lista delle riprese.",
+  "version": "2.0.0",
+  "author": {
+    "name": "AVSOF Bisco Enrico",
+    "url": "https://avsof.com/"
+  },
+  "skills": [
+    "./"
+  ],
+  "homepage": "https://cinema.avsof.com/",
+  "repository": "https://github.com/enrybisco/cinema-avsof-skills"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cinema-review",
+  "description": "Review a video or storyboard before publishing: clarity, timing, continuity, rights, consent and AI-generated content. Italiano: Controlla un video o una scaletta prima della pubblicazione: chiarezza, tempi, continuità, diritti, consenso e contenuti creati con l'IA.",
+  "version": "2.0.0",
+  "author": {
+    "name": "AVSOF Bisco Enrico",
+    "url": "https://avsof.com/"
+  },
+  "skills": [
+    "./"
+  ],
+  "homepage": "https://cinema.avsof.com/",
+  "repository": "https://github.com/enrybisco/cinema-avsof-skills"
+}

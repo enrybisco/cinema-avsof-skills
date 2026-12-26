@@ -1,0 +1,14 @@
+{
+  "cues": [
+    {
+      "start": 3,
+      "end": 5.5,
+      "text": "Every piece starts here,"
+    },
+    {
+      "start": 5.5,
+      "end": 8,
+      "text": "in the hands of its maker."
+    }
+  ]
+}

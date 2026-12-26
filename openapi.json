@@ -3,7 +3,7 @@
   "info": {
     "title": "Cinema AVSOF API",
     "version": "1.0.0",
-    "description": "Preventivi, creazione e stato delle scene video del tuo studio Cinema."
+    "description": "Quotes, creation and status of the video scenes in your Cinema studio."
   },
   "servers": [
     {
@@ -19,11 +19,11 @@
     "/api/v1/projects": {
       "get": {
         "operationId": "listProjects",
-        "summary": "Elenco dei progetti",
-        "description": "Mostra i progetti salvati nel tuo studio, dal più recente.",
+        "summary": "List projects",
+        "description": "Shows the projects saved in your studio, most recent first.",
         "responses": {
           "200": {
-            "description": "Richiesta riuscita.",
+            "description": "Request successful.",
             "content": {
               "application/json": {
                 "schema": {
@@ -61,7 +61,7 @@
                     "limit": {
                       "type": "number",
                       "const": 25,
-                      "description": "Numero massimo di progetti restituiti, dal più recente."
+                      "description": "Maximum number of projects returned, most recent first."
                     }
                   },
                   "required": [
@@ -74,7 +74,7 @@
             }
           },
           "400": {
-            "description": "Dati non validi.",
+            "description": "Invalid data.",
             "content": {
               "application/json": {
                 "schema": {
@@ -84,7 +84,7 @@
             }
           },
           "401": {
-            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "description": "Key missing, revoked or without the required permission.",
             "content": {
               "application/json": {
                 "schema": {
@@ -94,7 +94,7 @@
             }
           },
           "503": {
-            "description": "Servizio non disponibile in questo momento.",
+            "description": "Service unavailable right now.",
             "content": {
               "application/json": {
                 "schema": {
@@ -109,11 +109,11 @@
     "/api/v1/billing/credits": {
       "get": {
         "operationId": "getCredits",
-        "summary": "Crediti disponibili",
-        "description": "Mostra i crediti totali, quelli impegnati e quelli ancora utilizzabili.",
+        "summary": "Available credits",
+        "description": "Shows total credits, reserved credits and credits you can still use.",
         "responses": {
           "200": {
-            "description": "Richiesta riuscita.",
+            "description": "Request successful.",
             "content": {
               "application/json": {
                 "schema": {
@@ -121,7 +121,7 @@
                   "properties": {
                     "environment": {
                       "type": "string",
-                      "description": "Ambiente dei crediti. sandbox indica crediti di prova."
+                      "description": "Credit environment. sandbox means test credits."
                     },
                     "totalCredits": {
                       "type": "integer",
@@ -132,13 +132,13 @@
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
-                      "description": "Crediti impegnati dalle scene in lavorazione."
+                      "description": "Credits reserved by scenes in progress."
                     },
                     "availableCredits": {
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
-                      "description": "Crediti ancora utilizzabili."
+                      "description": "Credits you can still use."
                     }
                   },
                   "required": [
@@ -153,7 +153,7 @@
             }
           },
           "400": {
-            "description": "Dati non validi.",
+            "description": "Invalid data.",
             "content": {
               "application/json": {
                 "schema": {
@@ -163,7 +163,7 @@
             }
           },
           "401": {
-            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "description": "Key missing, revoked or without the required permission.",
             "content": {
               "application/json": {
                 "schema": {
@@ -173,7 +173,7 @@
             }
           },
           "503": {
-            "description": "Servizio non disponibile in questo momento.",
+            "description": "Service unavailable right now.",
             "content": {
               "application/json": {
                 "schema": {
@@ -188,8 +188,8 @@
     "/api/v1/generations/quote": {
       "post": {
         "operationId": "quoteScene",
-        "summary": "Preventivo di una scena",
-        "description": "Calcola quanti crediti servono per una scena. Non crea il video e non usa crediti.",
+        "summary": "Quote for a scene",
+        "description": "Calculates how many credits a scene needs. It does not create the video or use credits.",
         "requestBody": {
           "required": true,
           "content": {
@@ -201,7 +201,7 @@
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                    "description": "Identificativo del progetto."
+                    "description": "Project identifier."
                   },
                   "publicEngineId": {
                     "type": "string",
@@ -216,7 +216,7 @@
                       "story-cinema",
                       "story-max"
                     ],
-                    "description": "Motore video. AUTO sceglie quello adatto alla richiesta."
+                    "description": "Video engine. AUTO picks the one that suits the request."
                   },
                   "brief": {
                     "type": "object",
@@ -225,28 +225,28 @@
                         "type": "string",
                         "minLength": 3,
                         "maxLength": 1200,
-                        "description": "Che cosa succede nel video."
+                        "description": "What happens in the video."
                       },
                       "product": {
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 160,
-                        "description": "Prodotto o servizio da mostrare."
+                        "description": "Product or service to show."
                       },
                       "audience": {
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 500,
-                        "description": "A chi si rivolge il video."
+                        "description": "Who the video is for."
                       },
                       "objective": {
                         "type": "string",
                         "minLength": 3,
                         "maxLength": 600,
-                        "description": "Che cosa deve ottenere il video."
+                        "description": "What the video should achieve."
                       },
                       "dialogue": {
-                        "description": "Battute da pronunciare.",
+                        "description": "Lines to be spoken.",
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 1200
@@ -255,19 +255,19 @@
                         "type": "integer",
                         "minimum": 3,
                         "maximum": 120,
-                        "description": "Durata totale in secondi. Divisa per le scene deve dare secondi interi."
+                        "description": "Total length in seconds. Divided by the scenes it must give whole seconds."
                       },
                       "sceneCount": {
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 12,
-                        "description": "Numero di scene."
+                        "description": "Number of scenes."
                       },
                       "dynamicity": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100,
-                        "description": "Ritmo: 0 è calmo, 100 è molto movimentato."
+                        "description": "Pace: 0 is calm, 100 is very lively."
                       },
                       "aspectRatio": {
                         "type": "string",
@@ -276,7 +276,7 @@
                           "16:9",
                           "1:1"
                         ],
-                        "description": "Formato: verticale, orizzontale o quadrato."
+                        "description": "Aspect ratio: vertical, landscape or square."
                       },
                       "language": {
                         "type": "string",
@@ -284,12 +284,12 @@
                           "it-IT",
                           "en-US"
                         ],
-                        "description": "Lingua del video."
+                        "description": "Language of the video."
                       },
                       "cta": {
                         "type": "string",
                         "maxLength": 240,
-                        "description": "Invito finale. Può essere vuoto."
+                        "description": "Closing call to action. It can be empty."
                       },
                       "filmType": {
                         "type": "string",
@@ -302,7 +302,7 @@
                           "DIRECT_PITCH",
                           "CINEMATIC_DEMO"
                         ],
-                        "description": "Tipo di racconto. AUTO sceglie in base all'idea."
+                        "description": "Type of story. AUTO picks one based on the idea."
                       }
                     },
                     "required": [
@@ -319,13 +319,13 @@
                       "filmType"
                     ],
                     "additionalProperties": false,
-                    "description": "Descrizione del video."
+                    "description": "Description of the video."
                   },
                   "sceneIndex": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 11,
-                    "description": "Scena da creare. La prima è 0."
+                    "description": "Scene to create. The first is 0."
                   },
                   "resolution": {
                     "type": "string",
@@ -334,7 +334,7 @@
                       "720P",
                       "1080P"
                     ],
-                    "description": "Risoluzione del video."
+                    "description": "Video resolution."
                   },
                   "audioMode": {
                     "type": "string",
@@ -342,10 +342,10 @@
                       "SILENT",
                       "AUDIO"
                     ],
-                    "description": "SILENT senza audio, AUDIO con audio."
+                    "description": "SILENT without audio, AUDIO with audio."
                   },
                   "approximateAspectRatioApproved": {
-                    "description": "Indica true solo se accetti un formato vicino a quello richiesto.",
+                    "description": "Set to true only if you accept an aspect ratio close to the one requested.",
                     "type": "boolean"
                   },
                   "rights": {
@@ -370,7 +370,7 @@
                       "musicAndDialogueCleared"
                     ],
                     "additionalProperties": false,
-                    "description": "Conferme sui diritti. Devono essere vere e date da chi usa il video."
+                    "description": "Rights confirmations. They must be true and given by the person using the video."
                   }
                 },
                 "required": [
@@ -389,7 +389,7 @@
         },
         "responses": {
           "200": {
-            "description": "Richiesta riuscita.",
+            "description": "Request successful.",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,15 +402,15 @@
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
-                      "description": "Crediti che la scena userà."
+                      "description": "Credits the scene will use."
                     },
                     "quoteDigest": {
                       "type": "string",
                       "pattern": "^[a-f0-9]{64}$",
-                      "description": "Codice quoteDigest del preventivo approvato."
+                      "description": "quoteDigest code of the approved quote."
                     },
                     "validUntil": {
-                      "description": "Fine validità del preventivo, se prevista.",
+                      "description": "When the quote expires, if it does.",
                       "type": [
                         "string",
                         "null"
@@ -422,7 +422,7 @@
                     "estimateOnly": {
                       "type": "boolean",
                       "const": true,
-                      "description": "Il preventivo non crea nulla e non usa crediti."
+                      "description": "The quote creates nothing and uses no credits."
                     },
                     "providerCostFinal": {
                       "type": "boolean"
@@ -443,7 +443,7 @@
             }
           },
           "400": {
-            "description": "Dati non validi.",
+            "description": "Invalid data.",
             "content": {
               "application/json": {
                 "schema": {
@@ -453,7 +453,7 @@
             }
           },
           "401": {
-            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "description": "Key missing, revoked or without the required permission.",
             "content": {
               "application/json": {
                 "schema": {
@@ -463,7 +463,7 @@
             }
           },
           "409": {
-            "description": "Preventivo, crediti o codice contro i doppioni da verificare.",
+            "description": "Quote, credits or idempotency code need checking.",
             "content": {
               "application/json": {
                 "schema": {
@@ -473,7 +473,7 @@
             }
           },
           "413": {
-            "description": "Richiesta troppo grande.",
+            "description": "Request too large.",
             "content": {
               "application/json": {
                 "schema": {
@@ -483,7 +483,7 @@
             }
           },
           "422": {
-            "description": "Combinazione di opzioni non supportata.",
+            "description": "Unsupported combination of options.",
             "content": {
               "application/json": {
                 "schema": {
@@ -493,7 +493,7 @@
             }
           },
           "429": {
-            "description": "Limite giornaliero raggiunto.",
+            "description": "Daily limit reached.",
             "content": {
               "application/json": {
                 "schema": {
@@ -503,7 +503,7 @@
             }
           },
           "503": {
-            "description": "Servizio non disponibile in questo momento.",
+            "description": "Service unavailable right now.",
             "content": {
               "application/json": {
                 "schema": {
@@ -518,8 +518,8 @@
     "/api/v1/generations": {
       "post": {
         "operationId": "createScene",
-        "summary": "Creazione di una scena",
-        "description": "Crea una scena video e usa i crediti del preventivo approvato.",
+        "summary": "Create a scene",
+        "description": "Creates a video scene and uses the credits of the approved quote.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -528,7 +528,7 @@
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z0-9:_-]{16,160}$",
-              "description": "Codice scelto da te, unico per ogni scena. Se ripeti la richiesta con lo stesso codice non crei un doppione."
+              "description": "A code you choose, unique for each scene. Repeating the request with the same code does not create a duplicate."
             }
           },
           {
@@ -538,7 +538,7 @@
             "schema": {
               "type": "string",
               "pattern": "^[a-f0-9]{64}$",
-              "description": "Codice quoteDigest del preventivo approvato."
+              "description": "quoteDigest code of the approved quote."
             }
           }
         ],
@@ -553,7 +553,7 @@
                     "type": "string",
                     "format": "uuid",
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-                    "description": "Identificativo del progetto."
+                    "description": "Project identifier."
                   },
                   "publicEngineId": {
                     "type": "string",
@@ -568,7 +568,7 @@
                       "story-cinema",
                       "story-max"
                     ],
-                    "description": "Motore video. AUTO sceglie quello adatto alla richiesta."
+                    "description": "Video engine. AUTO picks the one that suits the request."
                   },
                   "brief": {
                     "type": "object",
@@ -577,28 +577,28 @@
                         "type": "string",
                         "minLength": 3,
                         "maxLength": 1200,
-                        "description": "Che cosa succede nel video."
+                        "description": "What happens in the video."
                       },
                       "product": {
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 160,
-                        "description": "Prodotto o servizio da mostrare."
+                        "description": "Product or service to show."
                       },
                       "audience": {
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 500,
-                        "description": "A chi si rivolge il video."
+                        "description": "Who the video is for."
                       },
                       "objective": {
                         "type": "string",
                         "minLength": 3,
                         "maxLength": 600,
-                        "description": "Che cosa deve ottenere il video."
+                        "description": "What the video should achieve."
                       },
                       "dialogue": {
-                        "description": "Battute da pronunciare.",
+                        "description": "Lines to be spoken.",
                         "type": "string",
                         "minLength": 2,
                         "maxLength": 1200
@@ -607,19 +607,19 @@
                         "type": "integer",
                         "minimum": 3,
                         "maximum": 120,
-                        "description": "Durata totale in secondi. Divisa per le scene deve dare secondi interi."
+                        "description": "Total length in seconds. Divided by the scenes it must give whole seconds."
                       },
                       "sceneCount": {
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 12,
-                        "description": "Numero di scene."
+                        "description": "Number of scenes."
                       },
                       "dynamicity": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100,
-                        "description": "Ritmo: 0 è calmo, 100 è molto movimentato."
+                        "description": "Pace: 0 is calm, 100 is very lively."
                       },
                       "aspectRatio": {
                         "type": "string",
@@ -628,7 +628,7 @@
                           "16:9",
                           "1:1"
                         ],
-                        "description": "Formato: verticale, orizzontale o quadrato."
+                        "description": "Aspect ratio: vertical, landscape or square."
                       },
                       "language": {
                         "type": "string",
@@ -636,12 +636,12 @@
                           "it-IT",
                           "en-US"
                         ],
-                        "description": "Lingua del video."
+                        "description": "Language of the video."
                       },
                       "cta": {
                         "type": "string",
                         "maxLength": 240,
-                        "description": "Invito finale. Può essere vuoto."
+                        "description": "Closing call to action. It can be empty."
                       },
                       "filmType": {
                         "type": "string",
@@ -654,7 +654,7 @@
                           "DIRECT_PITCH",
                           "CINEMATIC_DEMO"
                         ],
-                        "description": "Tipo di racconto. AUTO sceglie in base all'idea."
+                        "description": "Type of story. AUTO picks one based on the idea."
                       }
                     },
                     "required": [
@@ -671,13 +671,13 @@
                       "filmType"
                     ],
                     "additionalProperties": false,
-                    "description": "Descrizione del video."
+                    "description": "Description of the video."
                   },
                   "sceneIndex": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 11,
-                    "description": "Scena da creare. La prima è 0."
+                    "description": "Scene to create. The first is 0."
                   },
                   "resolution": {
                     "type": "string",
@@ -686,7 +686,7 @@
                       "720P",
                       "1080P"
                     ],
-                    "description": "Risoluzione del video."
+                    "description": "Video resolution."
                   },
                   "audioMode": {
                     "type": "string",
@@ -694,10 +694,10 @@
                       "SILENT",
                       "AUDIO"
                     ],
-                    "description": "SILENT senza audio, AUDIO con audio."
+                    "description": "SILENT without audio, AUDIO with audio."
                   },
                   "approximateAspectRatioApproved": {
-                    "description": "Indica true solo se accetti un formato vicino a quello richiesto.",
+                    "description": "Set to true only if you accept an aspect ratio close to the one requested.",
                     "type": "boolean"
                   },
                   "rights": {
@@ -722,7 +722,7 @@
                       "musicAndDialogueCleared"
                     ],
                     "additionalProperties": false,
-                    "description": "Conferme sui diritti. Devono essere vere e date da chi usa il video."
+                    "description": "Rights confirmations. They must be true and given by the person using the video."
                   }
                 },
                 "required": [
@@ -741,7 +741,7 @@
         },
         "responses": {
           "200": {
-            "description": "Scena già creata con lo stesso codice.",
+            "description": "Scene already created with the same code.",
             "content": {
               "application/json": {
                 "schema": {
@@ -771,7 +771,7 @@
                             "CANCELLED",
                             "EXPIRED"
                           ],
-                          "description": "READY indica che il video è pronto."
+                          "description": "READY means the video is ready."
                         },
                         "publicEngineId": {
                           "type": "string"
@@ -787,10 +787,10 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Identificativo del video, presente quando è pronto."
+                          "description": "Video identifier, present when the video is ready."
                         },
                         "expiresAt": {
-                          "description": "Data oltre la quale il video viene eliminato.",
+                          "description": "Date after which the video is deleted.",
                           "type": [
                             "string",
                             "null"
@@ -839,7 +839,7 @@
                     },
                     "replay": {
                       "type": "boolean",
-                      "description": "true se la scena esisteva già con lo stesso codice."
+                      "description": "true if the scene already existed with the same code."
                     }
                   },
                   "required": [
@@ -852,7 +852,7 @@
             }
           },
           "201": {
-            "description": "Scena creata.",
+            "description": "Scene created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -882,7 +882,7 @@
                             "CANCELLED",
                             "EXPIRED"
                           ],
-                          "description": "READY indica che il video è pronto."
+                          "description": "READY means the video is ready."
                         },
                         "publicEngineId": {
                           "type": "string"
@@ -898,10 +898,10 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Identificativo del video, presente quando è pronto."
+                          "description": "Video identifier, present when the video is ready."
                         },
                         "expiresAt": {
-                          "description": "Data oltre la quale il video viene eliminato.",
+                          "description": "Date after which the video is deleted.",
                           "type": [
                             "string",
                             "null"
@@ -950,7 +950,7 @@
                     },
                     "replay": {
                       "type": "boolean",
-                      "description": "true se la scena esisteva già con lo stesso codice."
+                      "description": "true if the scene already existed with the same code."
                     }
                   },
                   "required": [
@@ -963,7 +963,7 @@
             }
           },
           "400": {
-            "description": "Dati non validi.",
+            "description": "Invalid data.",
             "content": {
               "application/json": {
                 "schema": {
@@ -973,7 +973,7 @@
             }
           },
           "401": {
-            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "description": "Key missing, revoked or without the required permission.",
             "content": {
               "application/json": {
                 "schema": {
@@ -983,7 +983,7 @@
             }
           },
           "409": {
-            "description": "Preventivo, crediti o codice contro i doppioni da verificare.",
+            "description": "Quote, credits or idempotency code need checking.",
             "content": {
               "application/json": {
                 "schema": {
@@ -993,7 +993,7 @@
             }
           },
           "413": {
-            "description": "Richiesta troppo grande.",
+            "description": "Request too large.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1003,7 +1003,7 @@
             }
           },
           "422": {
-            "description": "Combinazione di opzioni non supportata.",
+            "description": "Unsupported combination of options.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1013,7 +1013,7 @@
             }
           },
           "429": {
-            "description": "Limite giornaliero raggiunto.",
+            "description": "Daily limit reached.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1023,7 +1023,7 @@
             }
           },
           "503": {
-            "description": "Servizio non disponibile in questo momento.",
+            "description": "Service unavailable right now.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1038,8 +1038,8 @@
     "/api/v1/generations/{generationId}": {
       "get": {
         "operationId": "getScene",
-        "summary": "Stato di una scena",
-        "description": "Mostra a che punto è la scena e se il video è pronto.",
+        "summary": "Status of a scene",
+        "description": "Shows the progress of the scene and whether the video is ready.",
         "parameters": [
           {
             "name": "generationId",
@@ -1049,13 +1049,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-              "description": "Identificativo della scena ricevuto alla creazione."
+              "description": "Scene identifier received on creation."
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Richiesta riuscita.",
+            "description": "Request successful.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1085,7 +1085,7 @@
                             "CANCELLED",
                             "EXPIRED"
                           ],
-                          "description": "READY indica che il video è pronto."
+                          "description": "READY means the video is ready."
                         },
                         "publicEngineId": {
                           "type": "string"
@@ -1101,10 +1101,10 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Identificativo del video, presente quando è pronto."
+                          "description": "Video identifier, present when the video is ready."
                         },
                         "expiresAt": {
-                          "description": "Data oltre la quale il video viene eliminato.",
+                          "description": "Date after which the video is deleted.",
                           "type": [
                             "string",
                             "null"
@@ -1161,7 +1161,7 @@
             }
           },
           "400": {
-            "description": "Dati non validi.",
+            "description": "Invalid data.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1171,7 +1171,7 @@
             }
           },
           "401": {
-            "description": "Chiave assente, revocata o senza il permesso necessario.",
+            "description": "Key missing, revoked or without the required permission.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1181,7 +1181,7 @@
             }
           },
           "404": {
-            "description": "Elemento non trovato.",
+            "description": "Item not found.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1191,7 +1191,7 @@
             }
           },
           "503": {
-            "description": "Servizio non disponibile in questo momento.",
+            "description": "Service unavailable right now.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1209,7 +1209,7 @@
       "programKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Chiave personale rilasciata da AVSOF. Non inserirla in pagine o app pubbliche."
+        "description": "Personal key issued by AVSOF. Do not put it in public pages or apps."
       }
     },
     "schemas": {
@@ -1218,7 +1218,7 @@
         "properties": {
           "error": {
             "type": "string",
-            "description": "Codice dell'errore."
+            "description": "Error code."
           }
         },
         "required": [

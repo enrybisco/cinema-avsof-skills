@@ -1,0 +1,25 @@
+{
+  "projectId": "11111111-1111-4111-8111-111111111111",
+  "publicEngineId": "AUTO",
+  "brief": {
+    "idea": "A potter places a freshly finished mug on the workshop bench.",
+    "product": "Handmade ceramic mug",
+    "audience": "People who love craftsmanship",
+    "objective": "Help people discover the workshop",
+    "durationSeconds": 5,
+    "sceneCount": 1,
+    "dynamicity": 30,
+    "aspectRatio": "16:9",
+    "language": "en-US",
+    "cta": "Come and visit us",
+    "filmType": "AUTO"
+  },
+  "sceneIndex": 0,
+  "resolution": "720P",
+  "audioMode": "SILENT",
+  "rights": {
+    "originalOrLicensed": true,
+    "likenessConsent": true,
+    "musicAndDialogueCleared": true
+  }
+}

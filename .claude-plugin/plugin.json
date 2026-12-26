@@ -1,7 +1,7 @@
 {
   "name": "cinema-avsof",
-  "version": "1.0.0",
-  "description": "Prepara un video breve: idea, scaletta, scene, testi, sottotitoli e richieste API. Plan short videos, storyboards and subtitles.",
+  "version": "2.0.0",
+  "description": "Plan a short video: concept, storyboard, shots, on-screen text, subtitles and API requests. Italiano: prepara un video breve, dall'idea ai sottotitoli.",
   "author": {
     "name": "AVSOF Bisco Enrico",
     "url": "https://avsof.com/"
@@ -11,15 +11,15 @@
   "keywords": [
     "video",
     "storyboard",
-    "scaletta",
-    "sottotitoli",
+    "shot-list",
+    "subtitles",
     "srt",
     "reel",
     "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": {
-    "cinema-avsof-locale": {
+    "cinema-avsof-local": {
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/server/cinema.mjs"
